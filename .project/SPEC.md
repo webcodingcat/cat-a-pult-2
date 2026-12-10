@@ -66,8 +66,11 @@ Goals and non-goals are in IDEA.md, the requirements in REQUIREMENTS.md.
 
 ## Documentation
 
-- D1 User documentation: the start screen inside the game, for players,
-  names every control
-- D2 Developer documentation: `README.md`, for the user and outside
-  contributors, covers what the game is, the link to play, setup, the npm
-  scripts, tests, an overview of the structure and the licence
+- D1 User documentation, for players: the start screen inside the game
+  names every control; `README.md` covers what the game is, a screenshot
+  of the running game (`docs/screenshot.png`), the link to play, how to
+  play and the controls. It holds nothing for developers except one link
+  to the developer documentation and one to the licence
+- D2 Developer documentation: `docs/DEVELOPMENT.md`, for the user and
+  outside contributors, covers setup, the npm scripts, tests, releases
+  and an overview of the structure

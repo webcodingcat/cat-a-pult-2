@@ -113,9 +113,11 @@ is built for now.
 ## Documentation
 
 - End users: players; a short explanation of the controls on the start
-  screen inside the game
-- Developers: the user and possible outside contributors; a concise README
-  (what it is, link to play, how to start, test and build, rough structure)
+  screen inside the game, and the README of the repository (what the game
+  is, a screenshot, the link to play, how to play)
+- Developers: the user and possible outside contributors; a concise
+  document of its own, apart from the README (how to start, test, build
+  and release, rough structure)
 
 ## Success criterion
 

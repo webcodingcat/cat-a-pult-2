@@ -14,6 +14,18 @@
 - [x] 04 Keyboard, touch and all browsers (CTRL-02, CTRL-03, PLAT-01, PLAT-02)
 - [x] 05 Neon look and cat touch (UI-04, UI-05, UI-06, UI-07, UI-09)
 - [x] 06 Publication on GitHub Pages (REL-01, REL-02)
+- [ ] 07 Player README and developer documentation. Requirements: DOC-01,
+      DOC-02, DOC-04. Depends on: 06.
+      Success criteria:
+      1. README.md speaks to players only: what the game is, a screenshot
+         of a running round, the link to play, how to play and the
+         controls, then one link to the developer documentation and one to
+         the licence.
+      2. `docs/DEVELOPMENT.md` holds everything for developers that the
+         README held before: setup, the npm scripts, tests, the phone
+         preview, releases and the structure.
+      3. `docs/screenshot.png` is a picture of the built game during a
+         round, taken from the game itself and not drawn by hand.
 
 ## Later
 

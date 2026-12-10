@@ -174,3 +174,30 @@ in iphone, so touch detection uses the media query. localStorage survives
 unusable in all five with
 `page.addInitScript(() => Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new DOMException('blocked', 'SecurityError'); } }))`;
 patching `Storage.prototype` methods leaves property access working.
+
+## E7 A screenshot of a running round with the project's own tools
+
+- Assumption: `docs/screenshot.png` can be taken from the built game during
+  a round without a new dependency, and GitHub renders it from a relative
+  link in README.md
+- Checked on: 2026-12-10, Playwright 1.65.2 (chromium), Vite 8.4.2, Node 24
+- By: experiment (the screenshot), reading the GitHub documentation (the
+  relative image link)
+- Status: valid
+
+Observed: after `npm run build`, a Node script inside the repository (the
+import of `@playwright/test` does not resolve from outside it) started
+`npx vite preview --port <free> --strictPort` on a port the system handed
+out, opened `/cat-a-pult-2/?test&seed=1` in chromium with a viewport of
+420 x 720 at device scale 2, pressed Enter on the start button, waited for
+`window.__catapult.state().phase === 'playing'` plus 30 animation frames and
+called `page.screenshot`. The picture shows a real round (bubble rows, score,
+"Next row" timer, Pause button, aiming line, cat cannon), 840 x 1440 pixels,
+about 340 KB. `?test` only fixes the seed and exposes the state, it does not
+change the picture. Score and Pause are page elements above the canvas, so
+the whole page or the field box is shot, not the canvas alone. The fixed
+port 4173 of `playwright.config.ts` is not used, because a server may
+already run there. `![...](docs/screenshot.png)` in the root README.md is
+rendered by GitHub; links in `docs/DEVELOPMENT.md` resolve relative to
+`docs/`, a leading `/` means the repository root. A npm script added for
+the screenshot has to be described in `docs/DEVELOPMENT.md` (DOC-01).

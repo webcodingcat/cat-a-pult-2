@@ -6,6 +6,22 @@ here, as long as it holds. Newest entries first.
 Format:
 
 ```
+## 2026-12-10 README for players, developer documentation in a file of its own
+
+- Type: change
+- Phase: change
+- What: README.md addresses players only and shows a screenshot of the game; everything for developers moves to `docs/DEVELOPMENT.md`; players still get the controls on the start screen; phase 07 builds it before the first release.
+- Why: The user did not like the README: it should be for players only, with a screenshot, and developers should get documentation of their own.
+- Cost of change: low
+
+## 2026-12-10 README stays English and links once to the developer documentation
+
+- Type: assumption
+- Phase: change
+- What: The player README is written in English like the rest of the repository and ends with one link to `docs/DEVELOPMENT.md` and one to the licence; the screenshot is `docs/screenshot.png`.
+- Why: The project rules keep the repository in English, and a contributor has to find the developer documentation from the front page; the user named neither a language nor file names.
+- Cost of change: low
+
 ## <date> <short title>
 
 - Type: decision | assumption | change | approval
@@ -683,14 +699,6 @@ in ARCHITECTURE.md or the plan.
 - What: The game is called "Cat-a-pult 2" (slug `cat-a-pult-2`), public on GitHub under MIT, published as a web page on GitHub Pages.
 - Why: The user chose a public open-source project with a playable link; the name matches the folder.
 - Cost of change: high
-
-## 2026-12-10 Documentation: help in the game and a README
-
-- Type: decision
-- Phase: idea
-- What: Players get a short explanation of the controls on the start screen, developers a concise README.
-- Why: The user chose this as enough for a small game.
-- Cost of change: low
 
 ## 2026-12-10 No stack requirements
 

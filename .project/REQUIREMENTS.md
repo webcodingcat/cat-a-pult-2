@@ -106,14 +106,19 @@ or a browser), `none` (wiring or configuration the tests around it cover),
 ### Documentation (`DOC`)
 
 They hold at the close of every phase, measured against what is built so
-far, and belong to no single phase.
+far, and have no line under "Coverage". Phase 07 moves the developer
+documentation out of README.md and adds the screenshot; DOC-01, DOC-02 and
+DOC-04 hold in the wording below from its close on.
 
-- DOC-01 Every npm script in package.json is described in README.md [unit]
-- DOC-02 Every relative link in README.md resolves to a file in the
-  repository [unit]
+- DOC-01 Every npm script in package.json is described in
+  `docs/DEVELOPMENT.md` [unit]
+- DOC-02 Every relative link in README.md and in `docs/DEVELOPMENT.md`
+  resolves to a file in the repository [unit]
 - DOC-03 Once the start screen exists, it names every control the game
   reacts to at that point; game and test take the controls from the one
   list in `src/input/controls.ts` [e2e]
+- DOC-04 README.md shows a screenshot of the running game from an image
+  file in the repository and names no npm script [unit]
 
 ## Later
 
