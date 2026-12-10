@@ -152,15 +152,15 @@ until a milestone takes it in.
 | RULE-03 | 02 | x |
 | SHOT-04 | 02 | x |
 | SHOT-05 | 02 | x |
-| ROUND-01 | 03 | |
-| ROUND-02 | 03 | |
-| ROUND-03 | 03 | |
-| ROUND-04 | 03 | |
-| ROUND-05 | 03 | |
-| ROUND-06 | 03 | |
-| UI-01 | 03 | |
-| UI-02 | 03 | |
-| UI-03 | 03 | |
+| ROUND-01 | 03 | x |
+| ROUND-02 | 03 | x |
+| ROUND-03 | 03 | x |
+| ROUND-04 | 03 | x |
+| ROUND-05 | 03 | x |
+| ROUND-06 | 03 | x |
+| UI-01 | 03 | x |
+| UI-02 | 03 | x |
+| UI-03 | 03 | x |
 | CTRL-02 | 04 | |
 | CTRL-03 | 04 | |
 | PLAT-01 | 04 | |

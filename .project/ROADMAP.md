@@ -10,17 +10,7 @@
 
 - [x] 01 Field and first shot (GRID-01, GRID-02, SHOT-01, SHOT-02, SHOT-03, CTRL-01, PLAT-03)
 - [x] 02 Popping, falling, points (RULE-01, RULE-02, RULE-03, SHOT-04, SHOT-05)
-- [ ] 03 The round: timer, loss, pause, high score, screens. Requirements:
-      ROUND-01, ROUND-02, ROUND-03, ROUND-04, ROUND-05, ROUND-06, UI-01,
-      UI-02, UI-03. Depends on: 02.
-      Success criteria:
-      1. The game opens with a start screen that explains the controls.
-      2. A timer counts down and pushes a new row in from the top, faster as
-         the round goes on.
-      3. When a bubble crosses the line above the cannon, the game-over
-         screen shows score and high score and offers "play again".
-      4. The high score is still there after reloading the page.
-      5. Pause stops everything, resume continues.
+- [x] 03 The round (ROUND-01, ROUND-02, ROUND-03, ROUND-04, ROUND-05, ROUND-06, UI-01, UI-02, UI-03)
 - [ ] 04 Keyboard, touch and all browsers. Requirements: CTRL-02, CTRL-03,
       PLAT-01, PLAT-02. Depends on: 03.
       Success criteria:

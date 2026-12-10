@@ -9,8 +9,8 @@ STATUS: IN_PROGRESS
 - Milestone: 1
 - Phase: -
 - Base branch: wcc/milestone-1
-- Last done: 02 Popping, falling, points: groups of three or more pop, hanging bubbles fall, the score shows top-left and the next bubble beside the cannon.
-- Next: 03 The round: timer, loss, pause, high score, screens.
+- Last done: 03 The round: start screen with the controls, a row timer that speeds up, loss at the line with a game-over screen and "Play again", pause with P, Escape or the button, and a high score kept across reloads.
+- Next: 04 Keyboard, touch and all browsers.
 
 ## Open manual checks
 
