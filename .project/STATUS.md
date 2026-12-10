@@ -19,7 +19,6 @@ STATUS: MANUAL_CHECK
      phases/<id>/CHECKS.md. /wcc:project walks through them at the end of the
      milestone. -->
 
-- UI-06 (05): Popping and falling are shown by short animations.
 - UI-07 (05): On a real phone the game runs smoothly, aiming by finger feels precise and the page neither scrolls nor zooms.
 
 ## Open decisions
