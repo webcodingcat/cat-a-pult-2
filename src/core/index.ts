@@ -41,15 +41,18 @@ export function createGame(config: GameConfig, seed: number): Game {
       state.elapsedMs = 0;
       state.phase = 'playing';
     },
-    // filled by 01-02
     aim: (angle) => aim(state, config, angle),
     fire() {
       const fired = fire(state, config, random);
       if (fired) pending.push({ type: 'fired' });
       return fired;
     },
-    pause() {},
-    resume() {},
+    pause() {
+      if (state.phase === 'playing') state.phase = 'paused';
+    },
+    resume() {
+      if (state.phase === 'paused') state.phase = 'playing';
+    },
     update(dtMs): GameEvent[] {
       const events = pending.splice(0);
       step(state, config, random, dtMs, events);
