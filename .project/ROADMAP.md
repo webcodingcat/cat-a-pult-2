@@ -15,7 +15,7 @@
 - [x] 05 Neon look and cat touch (UI-04, UI-05, UI-06, UI-07, UI-09)
 - [x] 06 Publication on GitHub Pages (REL-01, REL-02)
 - [x] 07 Player README and developer documentation (DOC-01, DOC-02, DOC-04)
-- [ ] F1 Feedback fixes
+- [x] F1 Feedback fixes
 
 ## Later
 
