@@ -31,6 +31,111 @@ in ARCHITECTURE.md or the plan.
 
 <!-- Entries follow below this line, newest first. -->
 
+## 2026-12-10 attachInput takes the key turn speed as an optional parameter
+
+- Type: decision
+- Phase: phase 04
+- What: attachInput gets an optional sixth parameter keyTurnSpeed, defaulting to the config value.
+- Why: main.ts can pass the test-mode value while the existing signature still works.
+- Cost of change: low
+
+## 2026-12-10 Key handler uses key names directly
+
+- Type: decision
+- Phase: phase 04
+- What: The controls list carries no key names; the key handler uses ArrowLeft, ArrowRight and Space directly.
+- Why: One display entry covers two keys, so reading key names from the list is not practical.
+- Cost of change: low
+
+## 2026-12-10 Start screen lines for keyboard and touch
+
+- Type: decision
+- Phase: phase 04
+- What: The start screen adds "Left and Right arrow keys: Aim the cannon", "Space: Fire" on desktop and "Drag a finger over the field: Aim the cannon", "Lift the finger: Fire", "Pause button: Pause and resume" on phones.
+- Why: DOC-03 asks for the controls the game reacts to, and no device's line appears on another device.
+- Cost of change: low
+- Replaces: 2026-12-10 Start screen lists no touch aiming before phase 04
+
+## 2026-12-10 Keyboard turning runs its own animation loop
+
+- Type: decision
+- Phase: phase 04
+- What: Arrow-key turning runs on its own requestAnimationFrame loop inside input, with each frame's time capped at 100 ms.
+- Why: The core interface stays unchanged.
+- Cost of change: low
+
+## 2026-12-10 No tests for cancelled touches or touches outside the field
+
+- Type: decision
+- Phase: phase 04
+- What: Touch cancel and touches starting outside the field get no test rows.
+- Why: No requirement names them and they are rare with touch-action none.
+- Cost of change: low
+
+## 2026-12-10 Arrow keys turn the cannon at 90 degrees per second
+
+- Type: assumption
+- Phase: phase 04
+- What: Holding an arrow key turns the cannon smoothly at about 90 degrees per second, both keys together or a lost window focus stop it.
+- Why: Simplest reading of CTRL-02, CTRL-03, PLAT-01 and PLAT-02; nobody confirmed it.
+- Cost of change: low
+
+## 2026-12-10 Space fires once per press
+
+- Type: assumption
+- Phase: phase 04
+- What: Space fires one bubble per press, holding it does not repeat, and a press during flight does nothing.
+- Why: Simplest reading of CTRL-02, CTRL-03, PLAT-01 and PLAT-02; nobody confirmed it.
+- Cost of change: low
+
+## 2026-12-10 Game keys do nothing else during a round
+
+- Type: assumption
+- Phase: phase 04
+- What: While a round runs, arrow keys and Space do not scroll the page or press a focused button; Enter still presses buttons.
+- Why: Simplest reading of CTRL-02, CTRL-03, PLAT-01 and PLAT-02; nobody confirmed it.
+- Cost of change: low
+
+## 2026-12-10 Touch aims while dragging and fires on lift
+
+- Type: assumption
+- Phase: phase 04
+- What: Touching the field aims at the finger, dragging keeps aiming even off the field, lifting fires, a cancelled touch fires nothing, and a touch starting outside the field does nothing.
+- Why: Simplest reading of CTRL-02, CTRL-03, PLAT-01 and PLAT-02; nobody confirmed it.
+- Cost of change: low
+
+## 2026-12-10 Only the first finger counts, a pen acts like a finger
+
+- Type: assumption
+- Phase: phase 04
+- What: A second finger is ignored, and pen input behaves like touch.
+- Why: Simplest reading of CTRL-02, CTRL-03, PLAT-01 and PLAT-02; nobody confirmed it.
+- Cost of change: low
+
+## 2026-12-10 Start screen lists the controls of the device
+
+- Type: assumption
+- Phase: phase 04
+- What: The start screen lists mouse, arrow keys, Space and P/Escape on a desktop, and drag, lift and the Pause button on a phone.
+- Why: Simplest reading of CTRL-02, CTRL-03, PLAT-01 and PLAT-02; nobody confirmed it.
+- Cost of change: low
+
+## 2026-12-10 No selection, callout or scrolling on phones
+
+- Type: assumption
+- Phase: phase 04
+- What: Nothing on the game page can be text-selected or long-pressed for a callout, and the page never scrolls.
+- Why: Simplest reading of CTRL-02, CTRL-03, PLAT-01 and PLAT-02; nobody confirmed it.
+- Cost of change: low
+
+## 2026-12-10 Complete-round browser test uses the device's controls
+
+- Type: assumption
+- Phase: phase 04
+- What: The full-round browser test plays with the keyboard on desktop browsers and with touch dragging on the two phone profiles.
+- Why: Simplest reading of CTRL-02, CTRL-03, PLAT-01 and PLAT-02; nobody confirmed it.
+- Cost of change: low
+
 ## 2026-12-10 Loss when a bubble passes the loss line
 
 - Type: decision
@@ -71,14 +176,6 @@ in ARCHITECTURE.md or the plan.
 - Phase: phase 03
 - What: P and Escape pause and resume, and the start screen lists them on desktop.
 - Why: ARCHITECTURE.md already settles the keys.
-- Cost of change: low
-
-## 2026-12-10 Start screen lists no touch aiming before phase 04
-
-- Type: decision
-- Phase: phase 03
-- What: On phones the start screen lists no aiming controls until touch input is built in phase 04.
-- Why: DOC-03 asks for the controls the game reacts to at that point.
 - Cost of change: low
 
 ## 2026-12-10 High score saved at game over
