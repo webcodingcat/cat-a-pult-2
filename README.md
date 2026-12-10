@@ -9,8 +9,10 @@ controls for mouse, keyboard and touch.
 
 ## How to play
 
-The bubble in the cannon is the one you fire; the next one waits to its left.
-Both always have a colour that is still on the field.
+The cannon is a cat head drawn in outline; it turns to follow your aim. The
+bubble in its mouth is the one you fire, and a dashed line shows the way. The
+next bubble waits to the left. Both always have a colour that is still on
+the field.
 
 - A landed bubble that touches two or more bubbles of its colour pops
   together with them (a group of three or more).
@@ -41,6 +43,10 @@ Both always have a colour that is still on the field.
 | Touch    | Lift the finger              | Fire             |
 | Touch    | Pause button                 | Pause and resume |
 
+Popped bubbles swell and fade, fallen bubbles drop and fade, and a new row
+slides in from above. If your system asks for reduced motion
+(`prefers-reduced-motion`), bubbles only fade and nothing moves or scales.
+
 Holding an arrow key turns the cannon at a steady speed (90 degrees per
 second, `keyTurnSpeed` in `src/config.ts`) up to the same limit as the mouse.
 On a phone the page does not scroll or zoom while you play.
@@ -69,15 +75,20 @@ npx playwright install
 | `npm test`          | Runs the unit tests with Vitest                                                                                           |
 | `npm run test:e2e`  | Builds the game and runs the browser tests with Playwright in Chromium, Firefox and WebKit, on desktop and phone profiles |
 
+To try the game on a phone in the same Wi-Fi, start the server with
+`npm run dev -- --host` (or `npm run preview -- --host` after a build) and
+open the "Network" address it prints, followed by `/cat-a-pult-2/`, on the
+phone.
+
 ## Structure
 
 - `src/core/` the game rules (grid, shot flight, landing, popping and falling in `rules.ts`, the row timer and loss in `round.ts`) without any browser code
 - `src/input/` mouse, keyboard and touch input (`turn.ts` for key turning) and the list of controls (`controls.ts`)
-- `src/render/` canvas drawing and the colour palette
+- `src/render/` canvas drawing (neon field, cat cannon), the colour palette with its contrast check (`contrast.ts`), and the pop, fall and row-slide animations (`animations.ts`, pure and independent of the canvas)
 - `src/screens/` the HUD (score, next-row timer, pause button) and the start, pause and game-over screens
 - `src/storage.ts` the high score in `localStorage`
 - `src/config.ts` the tunable game settings
-- `src/main.ts` wires the parts and runs the frame loop; `src/style.css` the page layout
+- `src/main.ts` wires the parts and runs the frame loop (fixed game steps, one draw per animation frame); `src/style.css` the page layout
 - `e2e/` the browser tests; unit tests sit next to the code (`*.test.ts`)
 
 ## Licence

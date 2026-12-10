@@ -126,7 +126,12 @@ All game logic uses one logical field, independent of the screen:
   number)`, and `toField(clientX, clientY): { x: number; y: number }`.
   `src/render/palette.ts` exports `palette: Record<string, string>` (colour
   id to hex) and `background: string`; `src/render/contrast.ts` exports the
-  pure functions `contrastRatio(a, b)` and `colourDistance(a, b)` (OKLab).
+  pure functions `contrastRatio(a, b)` and `colourDistance(a, b)` (OKLab) and the
+  thresholds `MIN_COLOUR_DISTANCE` (0.2) and `MIN_CONTRAST` (4).
+  `src/render/animations.ts` is internal to the renderer: `createAnimations()`
+  returns `add(events, grid)`, `advance(dtMs)` and `frame(reducedMotion)` with
+  the running pops, falls and the row-slide offset (`POP_MS`, `FALL_MS`,
+  `SLIDE_MS`).
 - Bubbles with their glow are pre-rendered once per colour on an offscreen
   canvas; no `shadowBlur` in the frame loop.
 - The renderer draws the current bubble in the cannon and the next bubble
