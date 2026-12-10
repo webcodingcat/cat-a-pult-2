@@ -6,6 +6,7 @@ import type { Game, GameEvent, GameState } from './types.ts';
 
 export { cellCentre, createGrid, FIELD, GRID_ROWS, offset, ROW_HEIGHT } from './grid.ts';
 export { createRandom } from './random.ts';
+export * from './rules.ts';
 export type * from './types.ts';
 
 export function createGame(config: GameConfig, seed: number): Game {
