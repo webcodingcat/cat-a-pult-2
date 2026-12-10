@@ -9,8 +9,8 @@ STATUS: IN_PROGRESS
 - Milestone: 1
 - Phase: -
 - Base branch: wcc/milestone-1
-- Last done: 01 Field and first shot: the field of bubbles, mouse aiming, wall bounce and landing run in the browser.
-- Next: 02 Popping, falling, points.
+- Last done: 02 Popping, falling, points: groups of three or more pop, hanging bubbles fall, the score shows top-left and the next bubble beside the cannon.
+- Next: 03 The round: timer, loss, pause, high score, screens.
 
 ## Open manual checks
 

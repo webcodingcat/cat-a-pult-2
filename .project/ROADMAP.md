@@ -9,14 +9,7 @@
 ## Milestone 1: first playable version
 
 - [x] 01 Field and first shot (GRID-01, GRID-02, SHOT-01, SHOT-02, SHOT-03, CTRL-01, PLAT-03)
-- [ ] 02 Popping, falling, points. Requirements: RULE-01, RULE-02, RULE-03,
-      SHOT-04, SHOT-05. Depends on: 01.
-      Success criteria:
-      1. A shot that completes three or more of one colour makes the group
-         disappear.
-      2. Bubbles hanging only on that group fall away.
-      3. The score rises, more for fallen bubbles; the next bubble is shown
-         and only has colours still on the field.
+- [x] 02 Popping, falling, points (RULE-01, RULE-02, RULE-03, SHOT-04, SHOT-05)
 - [ ] 03 The round: timer, loss, pause, high score, screens. Requirements:
       ROUND-01, ROUND-02, ROUND-03, ROUND-04, ROUND-05, ROUND-06, UI-01,
       UI-02, UI-03. Depends on: 02.

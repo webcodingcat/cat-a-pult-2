@@ -147,11 +147,11 @@ until a milestone takes it in.
 | SHOT-03 | 01 | x |
 | CTRL-01 | 01 | x |
 | PLAT-03 | 01 | x |
-| RULE-01 | 02 | |
-| RULE-02 | 02 | |
-| RULE-03 | 02 | |
-| SHOT-04 | 02 | |
-| SHOT-05 | 02 | |
+| RULE-01 | 02 | x |
+| RULE-02 | 02 | x |
+| RULE-03 | 02 | x |
+| SHOT-04 | 02 | x |
+| SHOT-05 | 02 | x |
 | ROUND-01 | 03 | |
 | ROUND-02 | 03 | |
 | ROUND-03 | 03 | |
