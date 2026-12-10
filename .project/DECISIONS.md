@@ -6,14 +6,6 @@ here, as long as it holds. Newest entries first.
 Format:
 
 ```
-## 2026-12-10 Q1: WebKit test browser reinstalled on the user's approval
-
-- Type: approval
-- Phase: change
-- What: The user approved `npx playwright install webkit`; it ran and found the browser already installed, and the full browser run at the close of phase 04 passes in WebKit, the mouse test CTRL_01 included, so Q1 is closed without further action.
-- Why: The user answered Q1 with yes; the earlier failure of simulated mouse moves in WebKit no longer shows.
-- Cost of change: low
-
 ## <date> <short title>
 
 - Type: decision | assumption | change | approval
@@ -38,6 +30,54 @@ they need by their titles and do not read this file in full. Details belong
 in ARCHITECTURE.md or the plan.
 
 <!-- Entries follow below this line, newest first. -->
+
+## 2026-12-10 Deploy only on strict version tags
+
+- Type: decision
+- Phase: phase 06
+- What: The deploy workflow runs on tags matching `v[0-9]+.[0-9]+.[0-9]+` and on a manual trigger that redeploys an existing tag; the `github-pages` environment allows only tags `v*`, no branch.
+- Why: Only real version tags publish, as SPEC "Release" says; a branch can never publish.
+- Cost of change: low
+
+## 2026-12-10 Deploy workflow builds only
+
+- Type: decision
+- Phase: phase 06
+- What: `deploy.yml` runs `npm ci` and `npm run build` (type check included), without lint or unit tests.
+- Why: CI must already be green on `main` before a tag is set.
+- Cost of change: low
+
+## 2026-12-10 Action versions of the deploy workflow
+
+- Type: decision
+- Phase: phase 06
+- What: `deploy.yml` uses `actions/checkout@v7` and `actions/setup-node@v7` like `ci.yml`, and `upload-pages-artifact@v5` with `path: dist` and `deploy-pages@v5`.
+- Why: Same majors as the CI; the Pages actions at their current majors.
+- Cost of change: low
+
+## 2026-12-10 Pages turned on through gh api
+
+- Type: decision
+- Phase: phase 06
+- What: Pages with source GitHub Actions and the environment tag policy are set with `gh api` during phase 06.
+- Why: They are repository settings, not files, and `gh` holds the needed scopes.
+- Cost of change: low
+
+## 2026-12-10 No tag or deploy before the release
+
+- Type: decision
+- Phase: phase 06
+- What: Phase 06 pushes no tag and deploys nothing; the first tag `v1.0.0` is set at the milestone release, which proves success criterion 1.
+- Why: Publishing waits for the user's release of the milestone.
+- Cost of change: low
+
+## 2026-12-10 Q1: WebKit test browser reinstalled on the user's approval
+
+- Type: approval
+- Phase: change
+- What: The user approved `npx playwright install webkit`; it ran and found the browser already installed, and the full browser run at the close of phase 04 passes in WebKit, the mouse test CTRL_01 included, so Q1 is closed without further action.
+- Why: The user answered Q1 with yes; the earlier failure of simulated mouse moves in WebKit no longer shows.
+- Cost of change: low
 
 ## 2026-12-10 Cat head faces the aim
 

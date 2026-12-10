@@ -1,4 +1,4 @@
-STATUS: IN_PROGRESS
+STATUS: MANUAL_CHECK
 
 <!-- Allowed values: IDEA, IDEA_DONE, SPEC_REVIEW, READY, IN_PROGRESS, MANUAL_CHECK, BLOCKED, DONE -->
 
@@ -9,8 +9,8 @@ STATUS: IN_PROGRESS
 - Milestone: 1
 - Phase: -
 - Base branch: wcc/milestone-1
-- Last done: 05 Neon look and cat touch: an outlined neon cat head is the cannon and turns with the aim, popping, falling and new rows are animated (fades only with reduced motion), and a unit test keeps the bubble colours distinct and readable.
-- Next: 06 Publication on GitHub Pages.
+- Last done: 06 Publication on GitHub Pages: pushing a version tag vX.Y.Z builds the game and publishes it at https://webcodingcat.github.io/cat-a-pult-2/ (Pages is on, only tags may deploy); the README links to the game and the MIT licence; no tag is pushed yet.
+- Next: Milestone 1 is built and passes all browser tests; the four manual checks are open, then the release with the first tag v1.0.0.
 
 ## Open manual checks
 

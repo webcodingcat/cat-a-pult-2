@@ -13,13 +13,7 @@
 - [x] 03 The round (ROUND-01, ROUND-02, ROUND-03, ROUND-04, ROUND-05, ROUND-06, UI-01, UI-02, UI-03)
 - [x] 04 Keyboard, touch and all browsers (CTRL-02, CTRL-03, PLAT-01, PLAT-02)
 - [x] 05 Neon look and cat touch (UI-04, UI-05, UI-06, UI-07, UI-09)
-- [ ] 06 Publication on GitHub Pages. Requirements: REL-01, REL-02.
-      Depends on: 04, 05.
-      Success criteria:
-      1. Pushing a version tag builds the game and publishes it under the
-         GitHub Pages address.
-      2. The repository shows the MIT licence, and the README links to the
-         game.
+- [x] 06 Publication on GitHub Pages (REL-01, REL-02)
 
 ## Later
 

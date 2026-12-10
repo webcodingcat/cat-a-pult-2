@@ -170,5 +170,5 @@ until a milestone takes it in.
 | UI-06 | 05 | x |
 | UI-07 | 05 | x |
 | UI-09 | 05 | x |
-| REL-01 | 06 | |
-| REL-02 | 06 | |
+| REL-01 | 06 | x |
+| REL-02 | 06 | x |
