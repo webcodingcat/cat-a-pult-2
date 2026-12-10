@@ -66,16 +66,20 @@ export async function clientPoint(
 // The field keeps its proportions, lies centred in the viewport and fills
 // its width or its height.
 export async function expectFieldFitted(page: Page): Promise<void> {
-  const box = await page.locator('canvas').boundingBox(WAIT);
+  const canvas = await page.locator('canvas').boundingBox(WAIT);
+  const box = await page.locator('.field').boundingBox(WAIT);
+  expect(canvas).not.toBeNull();
   expect(box).not.toBeNull();
-  if (!box) return;
+  if (!box || !canvas) return;
   const view = await page.evaluate(() => ({
     width: window.innerWidth,
     height: window.innerHeight,
   }));
-  // proportions 336:600
-  expect(Math.abs((box.width * FIELD_HEIGHT) / FIELD_WIDTH - box.height)).toBeLessThanOrEqual(1);
-  // inside the viewport
+  // proportions 336:600 on the playing field
+  expect(Math.abs((canvas.width * FIELD_HEIGHT) / FIELD_WIDTH - canvas.height)).toBeLessThanOrEqual(
+    1,
+  );
+  // the game area (strip plus field) lies inside the viewport
   expect(box.x).toBeGreaterThanOrEqual(-1);
   expect(box.y).toBeGreaterThanOrEqual(-1);
   expect(box.x + box.width).toBeLessThanOrEqual(view.width + 1);

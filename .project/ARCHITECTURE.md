@@ -164,7 +164,8 @@ All game logic uses one logical field, independent of the screen:
 ### screens (`src/screens/`)
 
 - Purpose: start screen, HUD, pause and game-over screen as DOM elements
-  over the canvas, by the rules of UI-SPEC.md.
+  in the game area: the HUD in its strip above the canvas, the overlays over
+  strip and canvas, by the rules of UI-SPEC.md.
 - Interface: `createScreens(root: HTMLElement, handlers: { onStart(): void;
   onPause(): void; onResume(): void })` with `update(state: GameState,
   highScore: number, newHighScore?: boolean)`; `newHighScore` shows
@@ -194,9 +195,11 @@ All game logic uses one logical field, independent of the screen:
   with an accumulator that calls `game.update(1000 / 60)` in fixed steps.
 - A round starts only from the start or game-over screen, through
   `onStart`; on load the game waits in `ready`.
-- The canvas sits in a `.field` box that carries the layout size; the
-  screens get this box as `root`, so their elements are placed over the
-  game area.
+- The `.field` box is the game area and carries the layout size: a HUD
+  strip of `HUD_STRIP_PX` (64 px, mirrored as `--hud-strip` in the CSS) on
+  top and the 336:600 canvas below it; the screens get this box as `root`.
+  The browser tests find the game area by `.field` and the playing field by
+  `canvas`.
 - Test mode: with `?test` in the URL the seed comes from `seed=<int>`,
   config values may be overridden by query parameters of the same name
   (for example `rowIntervalStartMs=500`), and `window.__catapult = {

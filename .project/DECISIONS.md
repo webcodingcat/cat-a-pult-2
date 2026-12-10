@@ -6,6 +6,38 @@ here, as long as it holds. Newest entries first.
 Format:
 
 ```
+## 2026-12-10 Field fitting measured on the game area
+
+- Type: decision
+- Phase: phase F1
+- What: The shared browser check for GRID-02 and PLAT-02 measures the 336:600 proportions on the canvas and the fitting and centring on the game area (strip plus canvas).
+- Why: The game area now includes the HUD strip, and the promise of both requirements stays the same.
+- Cost of change: low
+
+## 2026-12-10 HUD strip above the playing field
+
+- Type: decision
+- Phase: phase F1
+- What: The game area is the 336:600 playing field plus a 64 px HUD strip above it, fitted and centred together; the field keeps its proportions, coordinates and game rules, and in height-limited windows it shrinks by the strip's share.
+- Why: UI-SPEC asked both for a 336:600 game area and a HUD strip with no bubble under it; a strip above the field satisfies GRID-02 and the finding without changing play or the field coordinates.
+- Cost of change: medium
+
+## 2026-12-10 HUD strip looks and behaviour
+
+- Type: assumption
+- Phase: phase F1
+- What: The strip is 64 px at every size, in the field's background colour without border, empty behind the start overlay, covered by all overlays, ignores aiming and firing except the Pause button, and the top row of bubbles sits fully visible directly below it.
+- Why: The finding and UI-SPEC name the strip but not its size or looks; 64 px fits the 48 px Pause button with 8 px around it.
+- Cost of change: low
+
+## 2026-12-10 Top row visibility checked by eye
+
+- Type: assumption
+- Phase: phase F1
+- What: That the top row is no longer cut off gets no automated test; it goes to the manual checks, and `docs/screenshot.png` is renewed with `npm run screenshot`.
+- Why: It is a matter of looks that a browser test cannot judge reliably.
+- Cost of change: low
+
 ## 2026-12-10 README for players, developer documentation in a file of its own
 
 - Type: change

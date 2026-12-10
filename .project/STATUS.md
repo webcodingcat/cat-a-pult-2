@@ -1,4 +1,4 @@
-STATUS: READY
+STATUS: IN_PROGRESS
 
 <!-- Allowed values: IDEA, IDEA_DONE, SPEC_REVIEW, READY, IN_PROGRESS, MANUAL_CHECK, BLOCKED, DONE -->
 
@@ -18,6 +18,8 @@ STATUS: READY
      one line each: "- UI-04 (03): <requirement>". The guide is in
      phases/<id>/CHECKS.md. /wcc:project walks through them at the end of the
      milestone. -->
+
+- UI-03 (F1): the HUD has a strip of its own and the top row of bubbles is fully visible
 
 
 ## Open decisions
