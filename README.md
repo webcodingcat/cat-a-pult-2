@@ -6,8 +6,22 @@ the bottom. It runs on desktop and phone browsers as a static page.
 
 The game is under construction. Today you can aim the cannon with the mouse
 and click to fire a bubble; it flies, bounces off the side walls and sticks to
-the field. Popping groups is not built yet, and there is no start screen
-yet, so there is no in-game list of controls.
+the field. There is no start screen yet, so there is no in-game list of
+controls.
+
+## How to play
+
+The bubble in the cannon is the one you fire; the next one waits to its left.
+Both always have a colour that is still on the field.
+
+- A landed bubble that touches two or more bubbles of its colour pops
+  together with them (a group of three or more).
+- Bubbles that no longer hang, through other bubbles, from the top row fall
+  and vanish too.
+- Each popped bubble scores 10 points, each fallen bubble 20. The score
+  shows in the top-left corner. A shot that pops nothing scores nothing.
+- You cannot fire while a bubble is in flight.
+- Losing and refilling the field are not built yet.
 
 | Control        | Action         |
 | -------------- | -------------- |
@@ -40,9 +54,10 @@ npx playwright install
 
 ## Structure
 
-- `src/core/` the game rules (grid, shot flight, landing) without any browser code
+- `src/core/` the game rules (grid, shot flight, landing, popping and falling in `rules.ts`) without any browser code
 - `src/input/` mouse input and the list of controls (`controls.ts`)
 - `src/render/` canvas drawing and the colour palette
+- `src/screens/` the score display
 - `src/config.ts` the tunable game settings
 - `src/main.ts` wires the parts and runs the frame loop; `src/style.css` the page layout
 - `e2e/` the browser tests; unit tests sit next to the code (`*.test.ts`)
