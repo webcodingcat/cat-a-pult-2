@@ -69,9 +69,10 @@ const screens = createScreens(field, {
 function layout() {
   const w = area.clientWidth;
   const h = area.clientHeight;
-  const width = Math.max(1, Math.floor(Math.min(w, (h - HUD_STRIP_PX) * RATIO)));
+  const fieldHeight = Math.max(1, Math.min(h - HUD_STRIP_PX, w / RATIO));
+  const width = Math.max(1, Math.round(fieldHeight * RATIO));
   field.style.width = `${width}px`;
-  field.style.height = `${Math.round(width / RATIO) + HUD_STRIP_PX}px`;
+  field.style.height = `${Math.round(fieldHeight) + HUD_STRIP_PX}px`;
   renderer.resize();
 }
 window.addEventListener('resize', layout);
