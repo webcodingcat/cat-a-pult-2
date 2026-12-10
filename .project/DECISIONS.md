@@ -31,6 +31,118 @@ in ARCHITECTURE.md or the plan.
 
 <!-- Entries follow below this line, newest first. -->
 
+## 2026-12-10 Canvas wrapped in a field box for the HUD
+
+- Type: decision
+- Phase: phase 02
+- What: The canvas sits in a `.field` box that carries the layout size, so HUD items are placed in the corner of the game area and not of the window.
+- Why: The score must sit in the top-left corner of the game area.
+- Cost of change: low
+
+## 2026-12-10 Game rules in a pure core module
+
+- Type: decision
+- Phase: phase 02
+- What: Finding groups, finding floating bubbles, picking colours, settling a landing and reloading the cannon live in a new pure module src/core/rules.ts.
+- Why: Tests can check each rule on hand-built grids without a test hook into the game state.
+- Cost of change: low
+
+## 2026-12-10 Score display not unit tested before phase 03
+
+- Type: decision
+- Phase: phase 02
+- What: That the score appears on screen (RULE-03) gets no unit test; the HUD browser test of phase 03 (UI-03) covers it.
+- Why: Unit tests run in Node without a page, and screens has only this one element so far.
+- Cost of change: low
+
+## 2026-12-10 Screens module starts with the score only
+
+- Type: decision
+- Phase: phase 02
+- What: src/screens/ starts with createScreens and update as ARCHITECTURE describes, showing only hud-score; the app passes empty handlers and a high score of 0 until phase 03.
+- Why: RULE-03 needs the score shown now; the rest of the screens come with phase 03.
+- Cost of change: low
+
+## 2026-12-10 Groups are hex neighbours including the landed bubble
+
+- Type: assumption
+- Phase: phase 02
+- What: A group is the bubbles of one colour touching on the hex grid (up to six neighbours) that includes the bubble just landed; three or more pop at once.
+- Why: Unconfirmed reading of RULE-01 for phase 02.
+- Cost of change: low
+
+## 2026-12-10 Bubbles fall without a chain to the top row
+
+- Type: assumption
+- Phase: phase 02
+- What: After a pop, every bubble of any colour without a chain of bubbles up to the top row falls.
+- Why: Unconfirmed reading of RULE-02 for phase 02.
+- Cost of change: low
+
+## 2026-12-10 Popped and fallen bubbles vanish until phase 05
+
+- Type: assumption
+- Phase: phase 02
+- What: Popped and fallen bubbles disappear at once; animations come with phase 05.
+- Why: Animations are UI-07, planned for phase 05.
+- Cost of change: low
+
+## 2026-12-10 Points: 10 per popped, 20 per fallen bubble
+
+- Type: assumption
+- Phase: phase 02
+- What: Each popped bubble scores 10 and each fallen bubble 20; landing without a pop scores nothing; no combo bonuses.
+- Why: The simplest scoring that rewards fallen bubbles more, as RULE-03 asks.
+- Cost of change: low
+
+## 2026-12-10 Score shown top-left until the HUD of phase 03
+
+- Type: assumption
+- Phase: phase 02
+- What: The score appears as a small "Score" label above a number in the top-left corner of the game area.
+- Why: The full HUD comes with phase 03.
+- Cost of change: low
+
+## 2026-12-10 Next bubble drawn left of the cannon
+
+- Type: assumption
+- Phase: phase 02
+- What: The next bubble is drawn the same size as the others, left of the cannon, in the plain look of phase 01.
+- Why: Simplest placement fitting SHOT-04 until phase 05 restyles it.
+- Cost of change: low
+
+## 2026-12-10 Colours picked evenly from those on the field
+
+- Type: assumption
+- Phase: phase 02
+- What: Cannon and next bubble colours are picked at random from colours still on the field, each equally likely; a loaded colour that vanishes from the field is replaced at once.
+- Why: Unconfirmed reading of SHOT-04.
+- Cost of change: low
+
+## 2026-12-10 Empty field loads any colour
+
+- Type: assumption
+- Phase: phase 02
+- What: If the field is cleared completely, the cannon loads any of the five colours until the refill of phase 03 brings new rows.
+- Why: Without bubbles there is no colour to pick from.
+- Cost of change: low
+
+## 2026-12-10 Landing below the loss line ends nothing yet
+
+- Type: assumption
+- Phase: phase 02
+- What: A shot that lands below the loss line has no effect in phase 02.
+- Why: Losing comes with phase 03.
+- Cost of change: low
+
+## 2026-12-10 README describes popping, falling and points
+
+- Type: assumption
+- Phase: phase 02
+- What: The how-to-play section of the README explains popping, falling and points.
+- Why: The documentation follows what is built.
+- Cost of change: low
+
 ## 2026-12-10 Bounce test allows several wall hits
 
 - Type: decision

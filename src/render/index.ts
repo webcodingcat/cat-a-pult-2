@@ -9,6 +9,7 @@ export interface Renderer {
 
 const GLOW = 8; // sprite padding in logical units
 const AIM_LENGTH = 90;
+const NEXT = { x: 120, y: 572 };
 
 export function createRenderer(canvas: HTMLCanvasElement): Renderer {
   const ctx = canvas.getContext('2d');
@@ -95,7 +96,9 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
     ctx.stroke();
     ctx.setLineDash([]);
 
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     bubble(state.current.colour, px, py);
+    bubble(state.next.colour, NEXT.x, NEXT.y);
     if (state.flying) bubble(state.flying.bubble.colour, state.flying.x, state.flying.y);
   }
 

@@ -2,6 +2,7 @@ import { defaultConfig, type GameConfig } from './config.ts';
 import { createGame } from './core/index.ts';
 import { attachInput } from './input/index.ts';
 import { createRenderer } from './render/index.ts';
+import { createScreens } from './screens/index.ts';
 import './style.css';
 import './testHook.ts';
 import { GAME_TITLE } from './title.ts';
@@ -35,18 +36,22 @@ area.className = 'area';
 const canvas = document.createElement('canvas');
 canvas.setAttribute('aria-label', 'Cat-a-pult 2 playing field');
 canvas.setAttribute('role', 'img');
-area.append(canvas);
+const field = document.createElement('div');
+field.className = 'field';
+field.append(canvas);
+area.append(field);
 app.append(area);
 
 const game = createGame(config, seed);
 const renderer = createRenderer(canvas);
+const screens = createScreens(field, { onStart() {}, onPause() {}, onResume() {} });
 
 function layout() {
   const w = area.clientWidth;
   const h = area.clientHeight;
   const width = Math.max(1, Math.floor(Math.min(w, h * RATIO)));
-  canvas.style.width = `${width}px`;
-  canvas.style.height = `${Math.round(width / RATIO)}px`;
+  field.style.width = `${width}px`;
+  field.style.height = `${Math.round(width / RATIO)}px`;
   renderer.resize();
 }
 window.addEventListener('resize', layout);
@@ -67,6 +72,7 @@ function frame(now: number) {
     renderer.draw(game.state, events, STEP_MS);
     acc -= STEP_MS;
   }
+  screens.update(game.state, 0);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
