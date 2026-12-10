@@ -9,8 +9,8 @@ STATUS: IN_PROGRESS
 - Milestone: 1
 - Phase: -
 - Base branch: wcc/milestone-1
-- Last done: -
-- Next: -
+- Last done: 01 Field and first shot: the field of bubbles, mouse aiming, wall bounce and landing run in the browser.
+- Next: 02 Popping, falling, points.
 
 ## Open manual checks
 

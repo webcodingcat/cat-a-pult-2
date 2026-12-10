@@ -8,21 +8,7 @@
 
 ## Milestone 1: first playable version
 
-- [ ] 01 Field and first shot: walking skeleton including the test harness
-      against a real browser (desktop and phone-sized viewport, served under
-      the sub-path).
-      Requirements: GRID-01, GRID-02, SHOT-01, SHOT-02, SHOT-03, CTRL-01,
-      PLAT-03.
-      Success criteria:
-      1. Opening the page shows a field of coloured bubbles in offset rows
-         and a cannon, scaled to the window.
-      2. The cannon follows the mouse; a click fires a bubble that bounces
-         off the side walls and stays where it hits.
-      3. Unit tests and a browser test run with one command each.
-      4. A README explains what the game is and how to start, test and
-         build it.
-      Until the start screen exists (phase 03) the app starts the round
-      on load.
+- [x] 01 Field and first shot (GRID-01, GRID-02, SHOT-01, SHOT-02, SHOT-03, CTRL-01, PLAT-03)
 - [ ] 02 Popping, falling, points. Requirements: RULE-01, RULE-02, RULE-03,
       SHOT-04, SHOT-05. Depends on: 01.
       Success criteria:

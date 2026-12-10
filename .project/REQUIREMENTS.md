@@ -140,13 +140,13 @@ until a milestone takes it in.
 
 | Requirement | Phase | Done |
 |-------------|-------|------|
-| GRID-01 | 01 | |
-| GRID-02 | 01 | |
-| SHOT-01 | 01 | |
-| SHOT-02 | 01 | |
-| SHOT-03 | 01 | |
-| CTRL-01 | 01 | |
-| PLAT-03 | 01 | |
+| GRID-01 | 01 | x |
+| GRID-02 | 01 | x |
+| SHOT-01 | 01 | x |
+| SHOT-02 | 01 | x |
+| SHOT-03 | 01 | x |
+| CTRL-01 | 01 | x |
+| PLAT-03 | 01 | x |
 | RULE-01 | 02 | |
 | RULE-02 | 02 | |
 | RULE-03 | 02 | |
