@@ -41,7 +41,7 @@ app.append(area);
 const game = createGame(config, seed);
 const renderer = createRenderer(canvas);
 
-function fit() {
+function layout() {
   const w = area.clientWidth;
   const h = area.clientHeight;
   const width = Math.max(1, Math.floor(Math.min(w, h * RATIO)));
@@ -49,8 +49,8 @@ function fit() {
   canvas.style.height = `${Math.round(width / RATIO)}px`;
   renderer.resize();
 }
-window.addEventListener('resize', fit);
-fit();
+window.addEventListener('resize', layout);
+layout();
 
 attachInput(canvas, game, renderer, { onPauseToggle() {} }, config.maxAngle);
 game.start();
