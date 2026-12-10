@@ -1,5 +1,5 @@
 import { defaultConfig, type GameConfig } from './config.ts';
-import { createGame } from './core/index.ts';
+import { createGame, type GameEvent } from './core/index.ts';
 import { attachInput } from './input/index.ts';
 import { createRenderer } from './render/index.ts';
 import { createScreens } from './screens/index.ts';
@@ -88,8 +88,10 @@ if (testMode) window.__catapult = { state: () => game.state };
 let last = performance.now();
 let acc = 0;
 function frame(now: number) {
-  acc += Math.min(now - last, MAX_FRAME_MS);
+  const frameMs = Math.min(now - last, MAX_FRAME_MS);
+  acc += frameMs;
   last = now;
+  const frameEvents: GameEvent[] = [];
   while (acc >= STEP_MS) {
     const events = game.update(STEP_MS);
     if (events.some((e) => e.type === 'over') && game.state.score > highScore) {
@@ -97,9 +99,10 @@ function frame(now: number) {
       newHighScore = true;
       saveHighScore(highScore);
     }
-    renderer.draw(game.state, events, STEP_MS);
+    frameEvents.push(...events);
     acc -= STEP_MS;
   }
+  renderer.draw(game.state, frameEvents, frameMs);
   screens.update(game.state, highScore, newHighScore);
   requestAnimationFrame(frame);
 }
