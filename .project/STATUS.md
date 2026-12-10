@@ -19,6 +19,8 @@ STATUS: IN_PROGRESS
      phases/<id>/CHECKS.md. /wcc:project walks through them at the end of the
      milestone. -->
 
+- UI-03 (F1): the HUD has a strip of its own and the top row of bubbles is fully visible
+
 
 ## Open decisions
 
