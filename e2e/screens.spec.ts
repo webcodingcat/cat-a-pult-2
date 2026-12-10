@@ -102,6 +102,27 @@ test.describe('screens', () => {
     await expect.poll(async () => (await state(page)).rowTimerMs, WAIT).toBeLessThan(frozenByKey);
   });
 
+  test('UI_03_HudOwnStrip', async ({ page }) => {
+    await startRound(page);
+    const area = await page.locator('.field').boundingBox(WAIT);
+    const field = await page.locator('canvas').boundingBox(WAIT);
+    if (!area || !field) throw new Error('game area or playing field has no box');
+
+    for (const testId of ['hud-score', 'hud-timer', 'pause-button']) {
+      const element = page.getByTestId(testId);
+      await expect(element).toBeVisible(WAIT);
+      const box = await element.boundingBox(WAIT);
+      if (!box) throw new Error(`${testId} has no box`);
+      // inside the game area
+      expect(box.x, testId).toBeGreaterThanOrEqual(area.x - 1);
+      expect(box.y, testId).toBeGreaterThanOrEqual(area.y - 1);
+      expect(box.x + box.width, testId).toBeLessThanOrEqual(area.x + area.width + 1);
+      expect(box.y + box.height, testId).toBeLessThanOrEqual(area.y + area.height + 1);
+      // ends at or above the top edge of the playing field
+      expect(box.y + box.height, testId).toBeLessThanOrEqual(field.y + 1);
+    }
+  });
+
   test('DOC_03_ControlsListed', async ({ page }) => {
     await page.goto('./?test&seed=1');
     const start = page.getByTestId('start-screen');
