@@ -51,6 +51,7 @@ let newHighScore = false;
 function start() {
   newHighScore = false;
   game.start();
+  screens.update(game.state, highScore, newHighScore);
 }
 function pause() {
   if (game.state.phase === 'playing') game.pause();
