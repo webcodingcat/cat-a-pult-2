@@ -2,10 +2,15 @@ html {
   background: #0b0b1a;
   touch-action: none;
   overscroll-behavior: none;
+  overflow: hidden;
 }
 
 body {
   margin: 0;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 #app {

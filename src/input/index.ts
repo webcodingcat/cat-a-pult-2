@@ -20,13 +20,28 @@ export function attachInput(
     const p = renderer.toField(e.clientX, e.clientY);
     game.aim(angleFromPoint(p.x, p.y, maxAngle));
   };
+  let dragId: number | null = null;
+  const onDown = (e: PointerEvent) => {
+    if (e.pointerType === 'mouse' || !e.isPrimary) return;
+    dragId = e.pointerId;
+    try {
+      canvas.setPointerCapture(e.pointerId);
+    } catch {
+      // capture is optional
+    }
+    aimAt(e);
+  };
   const onMove = (e: PointerEvent) => {
-    if (e.pointerType === 'mouse') aimAt(e);
+    if (e.pointerType === 'mouse' || e.pointerId === dragId) aimAt(e);
   };
   const onUp = (e: PointerEvent) => {
-    if (e.pointerType !== 'mouse') return;
+    if (e.pointerType !== 'mouse' && e.pointerId !== dragId) return;
+    dragId = null;
     aimAt(e);
     game.fire();
+  };
+  const onCancel = (e: PointerEvent) => {
+    if (e.pointerId === dragId) dragId = null;
   };
   let left = false;
   let right = false;
@@ -76,14 +91,18 @@ export function attachInput(
   window.addEventListener('keydown', onKey);
   window.addEventListener('keyup', onKeyUp);
   window.addEventListener('blur', onBlur);
+  canvas.addEventListener('pointerdown', onDown);
   canvas.addEventListener('pointermove', onMove);
   canvas.addEventListener('pointerup', onUp);
+  canvas.addEventListener('pointercancel', onCancel);
   return () => {
     if (raf) cancelAnimationFrame(raf);
     window.removeEventListener('keyup', onKeyUp);
     window.removeEventListener('blur', onBlur);
     window.removeEventListener('keydown', onKey);
+    canvas.removeEventListener('pointerdown', onDown);
     canvas.removeEventListener('pointermove', onMove);
     canvas.removeEventListener('pointerup', onUp);
+    canvas.removeEventListener('pointercancel', onCancel);
   };
 }
