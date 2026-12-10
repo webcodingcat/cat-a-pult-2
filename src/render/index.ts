@@ -81,6 +81,12 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
     const { x: px, y: py } = FIELD.cannon;
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     ctx.strokeStyle = accent;
+    ctx.lineWidth = 1;
+    ctx.setLineDash([8, 6]);
+    ctx.beginPath();
+    ctx.moveTo(0, FIELD.lossLineY);
+    ctx.lineTo(FIELD.width, FIELD.lossLineY);
+    ctx.stroke();
     ctx.lineWidth = 2;
     ctx.setLineDash([]);
     ctx.beginPath();
