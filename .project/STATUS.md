@@ -1,4 +1,4 @@
-STATUS: IN_PROGRESS
+STATUS: DONE
 
 <!-- Allowed values: IDEA, IDEA_DONE, SPEC_REVIEW, READY, IN_PROGRESS, MANUAL_CHECK, BLOCKED, DONE -->
 
@@ -9,8 +9,8 @@ STATUS: IN_PROGRESS
 - Milestone: 1
 - Phase: -
 - Base branch: wcc/milestone-1
-- Last done: 06 Publication on GitHub Pages: pushing a version tag vX.Y.Z builds the game and publishes it at https://webcodingcat.github.io/cat-a-pult-2/ (Pages is on, only tags may deploy); the README links to the game and the MIT licence; no tag is pushed yet.
-- Next: 07 Player README and developer documentation, a change the user asked for before the release; then the release with the first tag v1.0.0.
+- Last done: 07 Player README and developer documentation: README.md speaks to players with a screenshot (`npm run screenshot` renews it), `docs/DEVELOPMENT.md` holds setup, scripts, tests, test mode, phone preview, releases and structure.
+- Next: milestone 1 is complete; the release with the first tag v1.0.0.
 
 ## Open manual checks
 
