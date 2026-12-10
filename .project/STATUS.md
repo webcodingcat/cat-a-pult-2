@@ -10,7 +10,8 @@ STATUS: DONE
 - Phase: -
 - Base branch: wcc/milestone-1
 - Last done: F1 Feedback fixes: the HUD has a 64 px strip of its own above the playing field, no bubble is drawn under it, and the README screenshot shows the new layout.
-- Next: Milestone 1 is built and every manual check fits, the HUD strip included; the release with the first tag v1.0.0 follows.
+- Released: 2026-12-10, `main` holds milestone 1 (merge commit 48d1633), published as `v1.0.0` at https://webcodingcat.github.io/cat-a-pult-2/ with the GitHub release of the same name.
+- Next: nothing is open; a next milestone starts from "Later" in ROADMAP.md when the user wants one.
 
 ## Open manual checks
 
