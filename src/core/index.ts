@@ -1,6 +1,7 @@
 import type { GameConfig } from '../config.ts';
 import { createGrid, randomBubble } from './grid.ts';
 import { createRandom } from './random.ts';
+import { pickBubble } from './rules.ts';
 import { aim, fire, step } from './shot.ts';
 import type { Game, GameEvent, GameState } from './types.ts';
 
@@ -30,8 +31,8 @@ export function createGame(config: GameConfig, seed: number): Game {
     state,
     start() {
       state.grid = createGrid(config, random);
-      state.current = randomBubble(config, random);
-      state.next = randomBubble(config, random);
+      state.current = pickBubble(state.grid, config, random);
+      state.next = pickBubble(state.grid, config, random);
       state.angle = 0;
       state.flying = null;
       state.score = 0;
@@ -51,7 +52,7 @@ export function createGame(config: GameConfig, seed: number): Game {
     resume() {},
     update(dtMs): GameEvent[] {
       const events = pending.splice(0);
-      step(state, dtMs, events);
+      step(state, config, random, dtMs, events);
       return events;
     },
   };

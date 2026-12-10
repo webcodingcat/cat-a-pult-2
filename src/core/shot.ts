@@ -1,5 +1,6 @@
 import type { GameConfig } from '../config.ts';
-import { cellCentre, FIELD, nearestFreeCell, randomBubble } from './grid.ts';
+import { cellCentre, FIELD, nearestFreeCell } from './grid.ts';
+import { pickBubble, reloadColours, resolveLanding } from './rules.ts';
 import type { GameEvent, GameState } from './types.ts';
 
 const LEFT = FIELD.bubbleRadius;
@@ -22,7 +23,7 @@ export function fire(state: GameState, config: GameConfig, random: () => number)
     vy: -Math.cos(state.angle) * config.shotSpeed,
   };
   state.current = state.next;
-  state.next = randomBubble(config, random);
+  state.next = pickBubble(state.grid, config, random);
   return true;
 }
 
@@ -45,7 +46,13 @@ function touched(state: GameState, x: number, y: number): { x: number; y: number
   return hit;
 }
 
-export function step(state: GameState, dtMs: number, events: GameEvent[]): void {
+export function step(
+  state: GameState,
+  config: GameConfig,
+  random: () => number,
+  dtMs: number,
+  events: GameEvent[],
+): void {
   if (state.phase !== 'playing') return;
   state.elapsedMs += dtMs;
   if (!state.flying) return;
@@ -71,6 +78,11 @@ export function step(state: GameState, dtMs: number, events: GameEvent[]): void 
     if (cell) {
       state.grid.rows[cell.row][cell.col] = flying.bubble;
       events.push({ type: 'landed', row: cell.row, col: cell.col });
+      const res = resolveLanding(state.grid, cell.row, cell.col, config);
+      state.score += res.points;
+      if (res.popped.length > 0) events.push({ type: 'popped', cells: res.popped });
+      if (res.fell.length > 0) events.push({ type: 'fell', cells: res.fell });
+      reloadColours(state, config, random);
     }
     return;
   }
