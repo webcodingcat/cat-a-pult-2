@@ -31,6 +31,81 @@ in ARCHITECTURE.md or the plan.
 
 <!-- Entries follow below this line, newest first. -->
 
+## 2026-12-10 Loss when a bubble passes the loss line
+
+- Type: decision
+- Phase: phase 03
+- What: The round ends when a bubble's lower edge goes below the loss line (row 15 and lower), checked after every added row and after every landing once pops and falls are settled.
+- Why: It is the simplest reading of "crosses".
+- Cost of change: low
+- Replaces: 2026-12-10 Landing below the loss line ends nothing yet
+
+## 2026-12-10 New rows are full random rows
+
+- Type: decision
+- Phase: phase 03
+- What: A pushed-in row is a full row of 10 bubbles in random colours drawn from all five colours.
+- Why: It is the simplest reading of ROUND-01.
+- Cost of change: low
+
+## 2026-12-10 Refill with four random rows
+
+- Type: decision
+- Phase: phase 03
+- What: A cleared field gets 4 full random rows at once, the row timer and interval stay as they were, and the cannon reloads from the new colours.
+- Why: ROUND-05 only asks for the rows.
+- Cost of change: low
+- Replaces: 2026-12-10 Empty field loads any colour
+
+## 2026-12-10 Row timer runs during a shot
+
+- Type: decision
+- Phase: phase 03
+- What: The row timer keeps running while a bubble flies, so a row can arrive mid-flight.
+- Why: It is simplest and the core already handles hits on new bubbles.
+- Cost of change: low
+
+## 2026-12-10 P and Escape pause
+
+- Type: decision
+- Phase: phase 03
+- What: P and Escape pause and resume, and the start screen lists them on desktop.
+- Why: ARCHITECTURE.md already settles the keys.
+- Cost of change: low
+
+## 2026-12-10 Start screen lists no touch aiming before phase 04
+
+- Type: decision
+- Phase: phase 03
+- What: On phones the start screen lists no aiming controls until touch input is built in phase 04.
+- Why: DOC-03 asks for the controls the game reacts to at that point.
+- Cost of change: low
+
+## 2026-12-10 High score saved at game over
+
+- Type: decision
+- Phase: phase 03
+- What: The high score is saved at game over only when the score beats it, and the game-over screen then shows "New high score!" through an optional third parameter of the screens update.
+- Why: UI-SPEC asks for the text and the existing interface could not tell it.
+- Cost of change: low
+
+## 2026-12-10 Screens: HUD, timer and focus
+
+- Type: decision
+- Phase: phase 03
+- What: The HUD is shown in every view but the start screen, the timer shows whole seconds rounded up beside a shrinking bar, an overlay's button gets focus when it opens, and "Play again" starts a new round directly.
+- Why: These fit UI-SPEC.
+- Cost of change: low
+- Replaces: 2026-12-10 Screens module starts with the score only; 2026-12-10 Score shown top-left until the HUD of phase 03
+
+## 2026-12-10 Browser tests avoid the mouse
+
+- Type: decision
+- Phase: phase 03
+- What: Browser tests press buttons with focus and Enter and fire with synthetic pointer events on the canvas, never with the mouse.
+- Why: The installed WebKit build drops simulated mouse input (E5, Q1).
+- Cost of change: low
+
 ## 2026-12-10 Canvas wrapped in a field box for the HUD
 
 - Type: decision
@@ -53,14 +128,6 @@ in ARCHITECTURE.md or the plan.
 - Phase: phase 02
 - What: That the score appears on screen (RULE-03) gets no unit test; the HUD browser test of phase 03 (UI-03) covers it.
 - Why: Unit tests run in Node without a page, and screens has only this one element so far.
-- Cost of change: low
-
-## 2026-12-10 Screens module starts with the score only
-
-- Type: decision
-- Phase: phase 02
-- What: src/screens/ starts with createScreens and update as ARCHITECTURE describes, showing only hud-score; the app passes empty handlers and a high score of 0 until phase 03.
-- Why: RULE-03 needs the score shown now; the rest of the screens come with phase 03.
 - Cost of change: low
 
 ## 2026-12-10 Groups are hex neighbours including the landed bubble
@@ -95,14 +162,6 @@ in ARCHITECTURE.md or the plan.
 - Why: The simplest scoring that rewards fallen bubbles more, as RULE-03 asks.
 - Cost of change: low
 
-## 2026-12-10 Score shown top-left until the HUD of phase 03
-
-- Type: assumption
-- Phase: phase 02
-- What: The score appears as a small "Score" label above a number in the top-left corner of the game area.
-- Why: The full HUD comes with phase 03.
-- Cost of change: low
-
 ## 2026-12-10 Next bubble drawn left of the cannon
 
 - Type: assumption
@@ -117,22 +176,6 @@ in ARCHITECTURE.md or the plan.
 - Phase: phase 02
 - What: Cannon and next bubble colours are picked at random from colours still on the field, each equally likely; a loaded colour that vanishes from the field is replaced at once.
 - Why: Unconfirmed reading of SHOT-04.
-- Cost of change: low
-
-## 2026-12-10 Empty field loads any colour
-
-- Type: assumption
-- Phase: phase 02
-- What: If the field is cleared completely, the cannon loads any of the five colours until the refill of phase 03 brings new rows.
-- Why: Without bubbles there is no colour to pick from.
-- Cost of change: low
-
-## 2026-12-10 Landing below the loss line ends nothing yet
-
-- Type: assumption
-- Phase: phase 02
-- What: A shot that lands below the loss line has no effect in phase 02.
-- Why: Losing comes with phase 03.
 - Cost of change: low
 
 ## 2026-12-10 README describes popping, falling and points

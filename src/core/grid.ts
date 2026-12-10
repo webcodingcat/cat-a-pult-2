@@ -66,3 +66,20 @@ export function nearestFreeCell(
   }
   return best;
 }
+
+// Inserts `count` full random rows at the top; the bottom rows drop out of the
+// grid. Each row flips `shift`, so bubbles keep their horizontal position.
+export function addRows(grid: Grid, count: number, config: GameConfig, random: () => number): void {
+  for (let i = 0; i < count; i++) {
+    grid.rows.unshift(Array.from({ length: config.cols }, () => randomBubble(config, random)));
+    grid.rows.pop();
+    grid.shift = grid.shift === 0 ? 1 : 0;
+  }
+}
+
+// True when any bubble's lower edge is below the loss line.
+export function crossesLossLine(grid: Grid): boolean {
+  return grid.rows.some((row, r) =>
+    row.some((cell, c) => cell && cellCentre(grid, r, c).y + FIELD.bubbleRadius > FIELD.lossLineY),
+  );
+}

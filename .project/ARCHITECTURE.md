@@ -158,7 +158,8 @@ All game logic uses one logical field, independent of the screen:
   over the canvas, by the rules of UI-SPEC.md.
 - Interface: `createScreens(root: HTMLElement, handlers: { onStart(): void;
   onPause(): void; onResume(): void })` with `update(state: GameState,
-  highScore: number)`. Elements carry stable `data-testid` attributes:
+  highScore: number, newHighScore?: boolean)`; `newHighScore` shows
+  "New high score!" on the game-over screen. Elements carry stable `data-testid` attributes:
   `start-screen`, `start-button`, `hud-score`, `hud-timer`,
   `pause-button`, `pause-screen`, `resume-button`, `gameover-screen`,
   `gameover-score`, `gameover-highscore`, `again-button`.
@@ -182,8 +183,8 @@ All game logic uses one logical field, independent of the screen:
 
 - Purpose: wires the components and runs the loop: `requestAnimationFrame`
   with an accumulator that calls `game.update(1000 / 60)` in fixed steps.
-- Until the start screen exists (phase 03) the app calls `game.start()` on
-  load.
+- A round starts only from the start or game-over screen, through
+  `onStart`; on load the game waits in `ready`.
 - The canvas sits in a `.field` box that carries the layout size; the
   screens get this box as `root`, so their elements are placed over the
   game area.

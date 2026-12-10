@@ -1,5 +1,6 @@
 import type { GameConfig } from '../config.ts';
-import { cellCentre, FIELD, nearestFreeCell } from './grid.ts';
+import { addRows, cellCentre, FIELD, nearestFreeCell } from './grid.ts';
+import { checkLoss, tickRowTimer } from './round.ts';
 import { pickBubble, reloadColours, resolveLanding } from './rules.ts';
 import type { GameEvent, GameState } from './types.ts';
 
@@ -54,7 +55,7 @@ export function step(
   events: GameEvent[],
 ): void {
   if (state.phase !== 'playing') return;
-  state.elapsedMs += dtMs;
+  if (tickRowTimer(state, config, random, dtMs, events)) return;
   if (!state.flying) return;
   const flying = { ...state.flying }; // new object per step: earlier snapshots stay valid
   state.flying = flying;
@@ -82,7 +83,11 @@ export function step(
       state.score += res.points;
       if (res.popped.length > 0) events.push({ type: 'popped', cells: res.popped });
       if (res.fell.length > 0) events.push({ type: 'fell', cells: res.fell });
+      if (!state.grid.rows.some((row) => row.some((cell) => cell !== null))) {
+        addRows(state.grid, config.refillRows, config, random);
+      }
       reloadColours(state, config, random);
+      checkLoss(state, events);
     }
     return;
   }

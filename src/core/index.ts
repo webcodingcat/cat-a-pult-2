@@ -30,6 +30,7 @@ export function createGame(config: GameConfig, seed: number): Game {
   return {
     state,
     start() {
+      if (state.phase !== 'ready' && state.phase !== 'over') return;
       state.grid = createGrid(config, random);
       state.current = pickBubble(state.grid, config, random);
       state.next = pickBubble(state.grid, config, random);
@@ -41,15 +42,18 @@ export function createGame(config: GameConfig, seed: number): Game {
       state.elapsedMs = 0;
       state.phase = 'playing';
     },
-    // filled by 01-02
     aim: (angle) => aim(state, config, angle),
     fire() {
       const fired = fire(state, config, random);
       if (fired) pending.push({ type: 'fired' });
       return fired;
     },
-    pause() {},
-    resume() {},
+    pause() {
+      if (state.phase === 'playing') state.phase = 'paused';
+    },
+    resume() {
+      if (state.phase === 'paused') state.phase = 'playing';
+    },
     update(dtMs): GameEvent[] {
       const events = pending.splice(0);
       step(state, config, random, dtMs, events);

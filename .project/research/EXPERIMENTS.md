@@ -135,3 +135,42 @@ Consequence: on 2026-12-10 the user decided to use Node 24, the nvm default
 (v24.6.0), which satisfies Vite 8, Vitest 5 and Playwright 1.65. The
 project gets `.nvmrc` with `24` and `engines.node >= 24`; CI uses
 `node-version: 24`; `@types/node` is 24.x.
+
+## E5 Buttons and keys in the installed WebKit build
+
+- Result: partly confirmed
+- Checked on: 2026-12-10, with @playwright/test 1.65.2, WebKit 27.2, macOS arm64
+- By: experiment
+- Status: valid
+
+How it was checked: a scratch Playwright config spreading `playwright.config.ts`
+(same five projects and web server); each test opens the built game, adds a
+probe `<button>` with `page.evaluate`, logs `click`, `pointerdown` and window
+`keydown` into `window.__log`, with 4-5 s deadlines per action.
+
+Observed: `keyboard.press('Escape')` and `press('p')` reach the page in all
+five projects. `locator.click()` works in chromium, firefox and pixel but
+times out in webkit and iphone ("<html> intercepts pointer events");
+`click({force:true})` and `page.mouse.click` pass silently there without any
+event. `locator.dispatchEvent('click')` and `locator.focus()` followed by
+`keyboard.press('Enter')` work in all five. `locator.tap()` works only in
+iphone and pixel.
+
+Consequence: until the WebKit build is repaired (open decision Q1), browser
+tests press buttons by focus and Enter (or dispatchEvent), never by mouse.
+
+## E6 Coarse pointer and localStorage in the five Playwright projects
+
+- Result: confirmed
+- Checked on: 2026-12-10, same setup as E5
+- By: experiment
+- Status: valid
+
+Observed: `matchMedia('(pointer: coarse)').matches` is false in chromium,
+firefox and webkit and true in iphone and pixel (`(hover: none)` and
+`(any-pointer: coarse)` split the same way); `navigator.maxTouchPoints` is 0
+in iphone, so touch detection uses the media query. localStorage survives
+`page.reload()` in all five; each test has a fresh context. Storage is made
+unusable in all five with
+`page.addInitScript(() => Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new DOMException('blocked', 'SecurityError'); } }))`;
+patching `Storage.prototype` methods leaves property access working.
