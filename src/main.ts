@@ -3,6 +3,7 @@ import { createGame } from './core/index.ts';
 import { attachInput } from './input/index.ts';
 import { createRenderer } from './render/index.ts';
 import { createScreens } from './screens/index.ts';
+import { loadHighScore, saveHighScore } from './storage.ts';
 import './style.css';
 import './testHook.ts';
 import { GAME_TITLE } from './title.ts';
@@ -44,7 +45,25 @@ app.append(area);
 
 const game = createGame(config, seed);
 const renderer = createRenderer(canvas);
-const screens = createScreens(field, { onStart() {}, onPause() {}, onResume() {} });
+let highScore = loadHighScore();
+let newHighScore = false;
+
+function start() {
+  newHighScore = false;
+  game.start();
+}
+function pause() {
+  if (game.state.phase === 'playing') game.pause();
+}
+function resume() {
+  if (game.state.phase === 'paused') game.resume();
+}
+function togglePause() {
+  if (game.state.phase === 'playing') game.pause();
+  else if (game.state.phase === 'paused') game.resume();
+}
+
+const screens = createScreens(field, { onStart: start, onPause: pause, onResume: resume });
 
 function layout() {
   const w = area.clientWidth;
@@ -57,9 +76,7 @@ function layout() {
 window.addEventListener('resize', layout);
 layout();
 
-attachInput(canvas, game, renderer, { onPauseToggle() {} }, config.maxAngle);
-game.start();
-
+attachInput(canvas, game, renderer, { onPauseToggle: togglePause }, config.maxAngle);
 if (testMode) window.__catapult = { state: () => game.state };
 
 let last = performance.now();
@@ -69,10 +86,15 @@ function frame(now: number) {
   last = now;
   while (acc >= STEP_MS) {
     const events = game.update(STEP_MS);
+    if (events.some((e) => e.type === 'over') && game.state.score > highScore) {
+      highScore = game.state.score;
+      newHighScore = true;
+      saveHighScore(highScore);
+    }
     renderer.draw(game.state, events, STEP_MS);
     acc -= STEP_MS;
   }
-  screens.update(game.state, 0);
+  screens.update(game.state, highScore, newHighScore);
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);

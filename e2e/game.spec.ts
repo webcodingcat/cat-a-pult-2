@@ -1,6 +1,7 @@
 import { expect, type Page, test } from '@playwright/test';
 import type { GameState } from '../src/core/index.ts';
 import type { CatapultTestHook } from '../src/testHook.ts';
+import { startRound } from './helpers.ts';
 
 const FIELD_WIDTH = 336;
 const FIELD_HEIGHT = 600;
@@ -51,8 +52,7 @@ async function expectFieldFitted(page: Page) {
 
 test.describe('game', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('./?test&seed=1');
-    await page.waitForFunction(() => window.__catapult?.state().phase === 'playing', null, WAIT);
+    await startRound(page);
   });
 
   test('CTRL_01', async ({ page }, testInfo) => {
