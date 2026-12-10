@@ -1,6 +1,5 @@
 import { defaultConfig, type GameConfig } from './config.ts';
-import { createGame } from './core/index.ts';
-import type { GameEvent } from './core/types.ts';
+import { createGame, type GameEvent } from './core/index.ts';
 import { attachInput } from './input/index.ts';
 import { createRenderer } from './render/index.ts';
 import { createScreens } from './screens/index.ts';
