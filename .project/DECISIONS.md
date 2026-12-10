@@ -39,6 +39,111 @@ in ARCHITECTURE.md or the plan.
 
 <!-- Entries follow below this line, newest first. -->
 
+## 2026-12-10 UI-09 test checks the colour formulas too
+
+- Type: decision
+- Phase: phase 05
+- What: The UI-09 test also checks contrast and colour distance against known values (black and white, equal colours).
+- Why: A wrong formula could otherwise pass the palette check.
+- Cost of change: low
+
+## 2026-12-10 Animations in a pure module driven from draw
+
+- Type: decision
+- Phase: phase 05
+- What: The animations live in a pure module src/render/animations.ts that the renderer drives from draw, with the Renderer interface unchanged and main.ts passing the real frame time and all events of the frame.
+- Why: Keeps the renderer interface stable and the timeline testable.
+- Cost of change: low
+
+## 2026-12-10 Animation sizes
+
+- Type: decision
+- Phase: phase 05
+- What: The pop grows to about 1.4 times its size, the fall drops about 120 field units with acceleration, and the row slide eases from one row height to 0.
+- Why: UI-SPEC sets only the lengths; these are the simplest fit.
+- Cost of change: low
+
+## 2026-12-10 Pop in the frame of a new row may start one row off
+
+- Type: decision
+- Phase: phase 05
+- What: A pop in the same frame as a new row may start one row off.
+- Why: Invisible at 60 frames per second.
+- Cost of change: low
+
+## 2026-12-10 No automated tests for animations and new rendering
+
+- Type: decision
+- Phase: phase 05
+- What: The animation module and the new rendering get no automated tests.
+- Why: UI-06 and UI-07 are manual requirements.
+- Cost of change: low
+
+## 2026-12-10 Bubble colours unchanged
+
+- Type: assumption
+- Phase: phase 05
+- What: The five bubble colours keep their current values.
+- Why: They already pass the colour-distance and contrast rule.
+- Cost of change: low
+
+## 2026-12-10 Pop and fall animations do not block play
+
+- Type: assumption
+- Phase: phase 05
+- What: A popped bubble grows and fades in place, a fallen one drops with acceleration and fades, and the next shot can fire at once.
+- Why: The simplest reading of UI-SPEC's animation lengths that keeps the game responsive.
+- Cost of change: low
+- Replaces: 2026-12-10 Popped and fallen bubbles vanish until phase 05
+
+## 2026-12-10 New row slides the field down
+
+- Type: assumption
+- Phase: phase 05
+- What: When a new row arrives, the whole field slides down one row over 200 ms instead of jumping.
+- Why: UI-SPEC names a row slide-in of 200 ms.
+- Cost of change: low
+
+## 2026-12-10 Animations freeze while paused
+
+- Type: assumption
+- Phase: phase 05
+- What: Running animations freeze while paused and play to the end behind the game-over screen.
+- Why: Pause stops all game time; the end screen should not cut animations off.
+- Cost of change: low
+
+## 2026-12-10 Cat-head cannon turns with the aim
+
+- Type: assumption
+- Phase: phase 05
+- What: The cannon's cat head turns with the aim and its aiming line starts at the mouth, about 90 field units long, with no features beyond UI-SPEC.
+- Why: Keeps today's aiming help and the look UI-SPEC describes.
+- Cost of change: low
+
+## 2026-12-10 Title look kept
+
+- Type: assumption
+- Phase: phase 05
+- What: The title keeps its current cat ears and glow and is only checked against UI-SPEC.
+- Why: It already follows UI-SPEC.
+- Cost of change: low
+
+## 2026-12-10 Pixel density capped at two
+
+- Type: assumption
+- Phase: phase 05
+- What: The field is drawn at no more than twice the normal pixel density.
+- Why: Keeps very sharp phone screens smooth without a visible difference.
+- Cost of change: low
+
+## 2026-12-10 Phone check guide over home network
+
+- Type: assumption
+- Phase: phase 05
+- What: The manual checks UI-04 to UI-07 get a guide for opening the game on the user's phone over the home network.
+- Why: The user checks the look on a real phone.
+- Cost of change: low
+
 ## 2026-12-10 attachInput takes the key turn speed as an optional parameter
 
 - Type: decision
@@ -249,14 +354,6 @@ in ARCHITECTURE.md or the plan.
 - Phase: phase 02
 - What: After a pop, every bubble of any colour without a chain of bubbles up to the top row falls.
 - Why: Unconfirmed reading of RULE-02 for phase 02.
-- Cost of change: low
-
-## 2026-12-10 Popped and fallen bubbles vanish until phase 05
-
-- Type: assumption
-- Phase: phase 02
-- What: Popped and fallen bubbles disappear at once; animations come with phase 05.
-- Why: Animations are UI-07, planned for phase 05.
 - Cost of change: low
 
 ## 2026-12-10 Points: 10 per popped, 20 per fallen bubble
