@@ -31,6 +31,14 @@ in ARCHITECTURE.md or the plan.
 
 <!-- Entries follow below this line, newest first. -->
 
+## 2026-12-10 Canvas wrapped in a field box for the HUD
+
+- Type: decision
+- Phase: phase 02
+- What: The canvas sits in a `.field` box that carries the layout size, so HUD items are placed in the corner of the game area and not of the window.
+- Why: The score must sit in the top-left corner of the game area.
+- Cost of change: low
+
 ## 2026-12-10 Game rules in a pure core module
 
 - Type: decision
