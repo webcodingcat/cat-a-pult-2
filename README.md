@@ -31,11 +31,11 @@ Both always have a colour that is still on the field.
 - The Pause button or the keys P and Escape pause the round; the timer stops
   until you resume.
 
-| Control        | Action            |
-| -------------- | ----------------- |
-| Move the mouse | Aim the cannon    |
-| Click          | Fire              |
-| P or Escape    | Pause and resume  |
+| Control        | Action           |
+| -------------- | ---------------- |
+| Move the mouse | Aim the cannon   |
+| Click          | Fire             |
+| P or Escape    | Pause and resume |
 
 ## Prerequisites and setup
 
