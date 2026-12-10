@@ -116,7 +116,7 @@ Consequence: tests navigate with relative URLs (`./?test&seed=1`).
 
 ## E4 Node.js 26 is available on the user's machine
 
-- Result: confirmed, with a PATH pitfall
+- Result: confirmed, with a PATH pitfall; the user then chose Node 24
 - Checked on: 2026-12-10
 - By: experiment
 - Status: valid
@@ -131,6 +131,74 @@ node --version                     # v24.6.0 (nvm, first on PATH)
 Observed: Node 26.14.0 is installed by Homebrew, but nvm's v24.6.0 comes
 first on PATH. The Playwright 1.65.2 browsers are already installed.
 
-Consequence: the project gets `.nvmrc` with `26` and `engines.node >= 26`;
-CI uses `node-version: 26`. Locally either `nvm install 26` or Homebrew's
-node first on PATH; the setup settles it with the user.
+Consequence: on 2026-12-10 the user decided to use Node 24, the nvm default
+(v24.6.0), which satisfies Vite 8, Vitest 5 and Playwright 1.65. The
+project gets `.nvmrc` with `24` and `engines.node >= 24`; CI uses
+`node-version: 24`; `@types/node` is 24.x.
+
+## E5 Buttons and keys in the installed WebKit build
+
+- Result: partly confirmed
+- Checked on: 2026-12-10, with @playwright/test 1.65.2, WebKit 27.2, macOS arm64
+- By: experiment
+- Status: valid
+
+How it was checked: a scratch Playwright config spreading `playwright.config.ts`
+(same five projects and web server); each test opens the built game, adds a
+probe `<button>` with `page.evaluate`, logs `click`, `pointerdown` and window
+`keydown` into `window.__log`, with 4-5 s deadlines per action.
+
+Observed: `keyboard.press('Escape')` and `press('p')` reach the page in all
+five projects. `locator.click()` works in chromium, firefox and pixel but
+times out in webkit and iphone ("<html> intercepts pointer events");
+`click({force:true})` and `page.mouse.click` pass silently there without any
+event. `locator.dispatchEvent('click')` and `locator.focus()` followed by
+`keyboard.press('Enter')` work in all five. `locator.tap()` works only in
+iphone and pixel.
+
+Consequence: until the WebKit build is repaired (open decision Q1), browser
+tests press buttons by focus and Enter (or dispatchEvent), never by mouse.
+
+## E6 Coarse pointer and localStorage in the five Playwright projects
+
+- Result: confirmed
+- Checked on: 2026-12-10, same setup as E5
+- By: experiment
+- Status: valid
+
+Observed: `matchMedia('(pointer: coarse)').matches` is false in chromium,
+firefox and webkit and true in iphone and pixel (`(hover: none)` and
+`(any-pointer: coarse)` split the same way); `navigator.maxTouchPoints` is 0
+in iphone, so touch detection uses the media query. localStorage survives
+`page.reload()` in all five; each test has a fresh context. Storage is made
+unusable in all five with
+`page.addInitScript(() => Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new DOMException('blocked', 'SecurityError'); } }))`;
+patching `Storage.prototype` methods leaves property access working.
+
+## E7 A screenshot of a running round with the project's own tools
+
+- Assumption: `docs/screenshot.png` can be taken from the built game during
+  a round without a new dependency, and GitHub renders it from a relative
+  link in README.md
+- Result: confirmed
+- Checked on: 2026-12-10, Playwright 1.65.2 (chromium), Vite 8.4.2, Node 24
+- By: experiment (the screenshot), reading the GitHub documentation (the
+  relative image link)
+- Status: valid
+
+Observed: after `npm run build`, a Node script inside the repository (the
+import of `@playwright/test` does not resolve from outside it) started
+`npx vite preview --port <free> --strictPort` on a port the system handed
+out, opened `/cat-a-pult-2/?test&seed=1` in chromium with a viewport of
+420 x 720 at device scale 2, pressed Enter on the start button, waited for
+`window.__catapult.state().phase === 'playing'` plus 30 animation frames and
+called `page.screenshot`. The picture shows a real round (bubble rows, score,
+"Next row" timer, Pause button, aiming line, cat cannon), 840 x 1440 pixels,
+about 340 KB. `?test` only fixes the seed and exposes the state, it does not
+change the picture. Score and Pause are page elements above the canvas, so
+the whole page or the field box is shot, not the canvas alone. The fixed
+port 4173 of `playwright.config.ts` is not used, because a server may
+already run there. `![...](docs/screenshot.png)` in the root README.md is
+rendered by GitHub; links in `docs/DEVELOPMENT.md` resolve relative to
+`docs/`, a leading `/` means the repository root. A npm script added for
+the screenshot has to be described in `docs/DEVELOPMENT.md` (DOC-01).

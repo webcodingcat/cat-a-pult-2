@@ -106,14 +106,19 @@ or a browser), `none` (wiring or configuration the tests around it cover),
 ### Documentation (`DOC`)
 
 They hold at the close of every phase, measured against what is built so
-far, and belong to no single phase.
+far, and have no line under "Coverage". Phase 07 moves the developer
+documentation out of README.md and adds the screenshot; DOC-01, DOC-02 and
+DOC-04 hold in the wording below from its close on.
 
-- DOC-01 Every npm script in package.json is described in README.md [unit]
-- DOC-02 Every relative link in README.md resolves to a file in the
-  repository [unit]
+- DOC-01 Every npm script in package.json is described in
+  `docs/DEVELOPMENT.md` [unit]
+- DOC-02 Every relative link in README.md and in `docs/DEVELOPMENT.md`
+  resolves to a file in the repository [unit]
 - DOC-03 Once the start screen exists, it names every control the game
   reacts to at that point; game and test take the controls from the one
   list in `src/input/controls.ts` [e2e]
+- DOC-04 README.md shows a screenshot of the running game from an image
+  file in the repository and names no npm script [unit]
 
 ## Later
 
@@ -140,35 +145,35 @@ until a milestone takes it in.
 
 | Requirement | Phase | Done |
 |-------------|-------|------|
-| GRID-01 | 01 | |
-| GRID-02 | 01 | |
-| SHOT-01 | 01 | |
-| SHOT-02 | 01 | |
-| SHOT-03 | 01 | |
-| CTRL-01 | 01 | |
-| PLAT-03 | 01 | |
-| RULE-01 | 02 | |
-| RULE-02 | 02 | |
-| RULE-03 | 02 | |
-| SHOT-04 | 02 | |
-| SHOT-05 | 02 | |
-| ROUND-01 | 03 | |
-| ROUND-02 | 03 | |
-| ROUND-03 | 03 | |
-| ROUND-04 | 03 | |
-| ROUND-05 | 03 | |
-| ROUND-06 | 03 | |
-| UI-01 | 03 | |
-| UI-02 | 03 | |
-| UI-03 | 03 | |
-| CTRL-02 | 04 | |
-| CTRL-03 | 04 | |
-| PLAT-01 | 04 | |
-| PLAT-02 | 04 | |
-| UI-04 | 05 | |
-| UI-05 | 05 | |
-| UI-06 | 05 | |
-| UI-07 | 05 | |
-| UI-09 | 05 | |
-| REL-01 | 06 | |
-| REL-02 | 06 | |
+| GRID-01 | 01 | x |
+| GRID-02 | 01 | x |
+| SHOT-01 | 01 | x |
+| SHOT-02 | 01 | x |
+| SHOT-03 | 01 | x |
+| CTRL-01 | 01 | x |
+| PLAT-03 | 01 | x |
+| RULE-01 | 02 | x |
+| RULE-02 | 02 | x |
+| RULE-03 | 02 | x |
+| SHOT-04 | 02 | x |
+| SHOT-05 | 02 | x |
+| ROUND-01 | 03 | x |
+| ROUND-02 | 03 | x |
+| ROUND-03 | 03 | x |
+| ROUND-04 | 03 | x |
+| ROUND-05 | 03 | x |
+| ROUND-06 | 03 | x |
+| UI-01 | 03 | x |
+| UI-02 | 03 | x |
+| UI-03 | 03 | x |
+| CTRL-02 | 04 | x |
+| CTRL-03 | 04 | x |
+| PLAT-01 | 04 | x |
+| PLAT-02 | 04 | x |
+| UI-04 | 05 | x |
+| UI-05 | 05 | x |
+| UI-06 | 05 | x |
+| UI-07 | 05 | x |
+| UI-09 | 05 | x |
+| REL-01 | 06 | x |
+| REL-02 | 06 | x |

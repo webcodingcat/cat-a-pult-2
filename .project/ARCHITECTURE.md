@@ -51,6 +51,7 @@ All game logic uses one logical field, independent of the screen:
     refillRows: number;        // 4 rows when the field is cleared
     pointsPopped: number;      // 10 per popped bubble
     pointsFallen: number;      // 20 per fallen bubble
+    keyTurnSpeed: number;      // 90 degrees per second in radians, arrow keys
   }
   ```
 
@@ -104,7 +105,14 @@ All game logic uses one logical field, independent of the screen:
 
   Helpers exported for render and input: `cellCentre(grid, row, col)`,
   `FIELD` (`{ width: 336, height: 600, lossLineY: 432, cannon: {x, y},
-  bubbleRadius: 16 }`).
+  bubbleRadius: 16 }`), `ROW_HEIGHT`, and `GRID_ROWS` (22: the grid holds
+  enough rows to reach the bottom of the field from the start).
+  `src/core/random.ts` exports `createRandom(seed): () => number`
+  (mulberry32), the only source of randomness in core.
+  `src/core/rules.ts` (re-exported from the index) holds the pure rules on
+  a grid: `neighbours`, `findGroup`, `findFloating`, `coloursOnField`,
+  `pickBubble`, `resolveLanding` (returns a `Resolution` of popped and
+  fallen `Cell`s and points) and `reloadColours`.
 - `update` moves the flying bubble in sub-steps small enough not to skip a
   cell, so the result does not depend on the frame rate.
 - Depends on: config
@@ -118,7 +126,12 @@ All game logic uses one logical field, independent of the screen:
   number)`, and `toField(clientX, clientY): { x: number; y: number }`.
   `src/render/palette.ts` exports `palette: Record<string, string>` (colour
   id to hex) and `background: string`; `src/render/contrast.ts` exports the
-  pure functions `contrastRatio(a, b)` and `colourDistance(a, b)` (OKLab).
+  pure functions `contrastRatio(a, b)` and `colourDistance(a, b)` (OKLab) and the
+  thresholds `MIN_COLOUR_DISTANCE` (0.2) and `MIN_CONTRAST` (4).
+  `src/render/animations.ts` is internal to the renderer: `createAnimations()`
+  returns `add(events, grid)`, `advance(dtMs)` and `frame(reducedMotion)` with
+  the running pops, falls and the row-slide offset (`POP_MS`, `FALL_MS`,
+  `SLIDE_MS`).
 - Bubbles with their glow are pre-rendered once per colour on an offscreen
   canvas; no `shadowBlur` in the frame loop.
 - The renderer draws the current bubble in the cannon and the next bubble
@@ -129,11 +142,15 @@ All game logic uses one logical field, independent of the screen:
 
 - Purpose: turns Pointer Events and keys into `aim` and `fire`.
 - Interface: `attachInput(canvas, game, renderer, handlers: {
-  onPauseToggle(): void }): () => void` (returns the detach function).
+  onPauseToggle(): void }, maxAngle?: number, keyTurnSpeed?: number): () => void`
+  (returns the detach function; `maxAngle` and `keyTurnSpeed` default to the
+  config values).
   `src/input/controls.ts` exports `controls`, the list of all controls
-  with device (`mouse | keyboard | touch`), input and action; the key
-  handling and the start screen both read it. The pure function `angleFromPoint(x, y): number` maps a
-  field point to the cannon angle.
+  with device (`mouse | keyboard | touch`), input and action; the start
+  screen reads it. The pure function `angleFromPoint(x, y, maxAngle?): number` maps a
+  field point to the clamped cannon angle (`src/input/angle.ts`); the pure
+  function `turnAngle` (`src/input/turn.ts`) gives the angle after a frame of
+  held arrow keys, clamped to `maxAngle`.
 - Mouse: move aims, click fires. Touch: pointer down and move aim, pointer
   up fires. Keys: ArrowLeft and ArrowRight turn, Space fires, `P` or Escape
   calls `onPauseToggle`. Input never changes the phase itself.
@@ -147,10 +164,12 @@ All game logic uses one logical field, independent of the screen:
 ### screens (`src/screens/`)
 
 - Purpose: start screen, HUD, pause and game-over screen as DOM elements
-  over the canvas, by the rules of UI-SPEC.md.
+  in the game area: the HUD in its strip above the canvas, the overlays over
+  strip and canvas, by the rules of UI-SPEC.md.
 - Interface: `createScreens(root: HTMLElement, handlers: { onStart(): void;
   onPause(): void; onResume(): void })` with `update(state: GameState,
-  highScore: number)`. Elements carry stable `data-testid` attributes:
+  highScore: number, newHighScore?: boolean)`; `newHighScore` shows
+  "New high score!" on the game-over screen. Elements carry stable `data-testid` attributes:
   `start-screen`, `start-button`, `hud-score`, `hud-timer`,
   `pause-button`, `pause-screen`, `resume-button`, `gameover-screen`,
   `gameover-score`, `gameover-highscore`, `again-button`.
@@ -174,12 +193,18 @@ All game logic uses one logical field, independent of the screen:
 
 - Purpose: wires the components and runs the loop: `requestAnimationFrame`
   with an accumulator that calls `game.update(1000 / 60)` in fixed steps.
-- Until the start screen exists (phase 03) the app calls `game.start()` on
-  load.
+- A round starts only from the start or game-over screen, through
+  `onStart`; on load the game waits in `ready`.
+- The `.field` box is the game area and carries the layout size: a HUD
+  strip of `HUD_STRIP_PX` (64 px, mirrored as `--hud-strip` in the CSS) on
+  top and the 336:600 canvas below it; the screens get this box as `root`.
+  The browser tests find the game area by `.field` and the playing field by
+  `canvas`.
 - Test mode: with `?test` in the URL the seed comes from `seed=<int>`,
   config values may be overridden by query parameters of the same name
   (for example `rowIntervalStartMs=500`), and `window.__catapult = {
-  state(): GameState }` is exposed for end-to-end tests. Without `?test`
+  state(): GameState }` is exposed for end-to-end tests (its type and the
+  global declaration live in `src/testHook.ts`). Without `?test`
   the seed is taken from the clock and nothing is exposed.
 - Depends on: all
 
@@ -198,7 +223,8 @@ special bubbles, and `GameConfig` allows difficulty settings.
 Details and how to repeat each check: `research/EXPERIMENTS.md`.
 
 - TypeScript 7.0.2 works with Vite 8.4.2, Vitest 5.1.2, Playwright 1.65.2
-  and Biome 2.6.10 on Node 26: confirmed (E1). None of them loads the
+  and Biome 2.6.10: confirmed (E1, on Node 26; repeated on Node 24 by
+  the setup). None of them loads the
   TypeScript JS API.
 - A touch drag can be tested end to end: confirmed with limits (E2). On
   Chromium with a Pixel profile, real touch input through CDP
@@ -209,5 +235,4 @@ Details and how to repeat each check: `research/EXPERIMENTS.md`.
 - The end-to-end tests run against `vite build && vite preview` under
   `/cat-a-pult-2/`: confirmed (E3). Tests navigate with relative URLs
   (`./?test&seed=1`).
-- Node.js 26 is available on the user's machine: confirmed, but not first
-  on PATH (E4).
+- The project runs on Node.js 24, the default on the user's machine (E4).
