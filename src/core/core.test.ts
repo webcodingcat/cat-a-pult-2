@@ -217,4 +217,69 @@ describe('core', () => {
     const distances = grid.rows[0].map((_, c) => Math.abs(cellCentre(grid, 0, c).x - stopX));
     expect(distances[col]).toBe(Math.min(...distances));
   });
+  test('RULE_03_ScoreAfterShot', () => {
+    const game = startedGame({ colours: ['pink'], startRows: 1 });
+    expect(game.state.score).toBe(0);
+    game.aim(0);
+    expect(game.fire()).toBe(true);
+    const { events } = flyUntilLanded(game);
+
+    const landedAt = events.findIndex((e) => e.type === 'landed');
+    const poppedAt = events.findIndex((e) => e.type === 'popped');
+    expect(landedAt).toBeGreaterThanOrEqual(0);
+    expect(poppedAt).toBeGreaterThan(landedAt);
+    const popped = events[poppedAt] as { type: 'popped'; cells: unknown[] };
+    expect(popped.cells.length).toBeGreaterThanOrEqual(3);
+    expect(game.state.score).toBe(popped.cells.length * defaultConfig.pointsPopped);
+  });
+
+  describe('SHOT_04_LoadedFromField', () => {
+    const coloursOf = (grid: Grid) =>
+      new Set(grid.rows.flat().flatMap((cell) => (cell ? [cell.colour] : [])));
+    const angles = [-0.5, 0.3, 0, 0.6, -0.2];
+
+    test.for([1, 2, 3, 4, 5])('seed %i', (seed) => {
+      // one row so some colours are missing from the start
+      const game = startedGame({ startRows: 1 }, seed);
+      let onField = coloursOf(game.state.grid);
+      expect(onField.has(game.state.current.colour)).toBe(true);
+      expect(onField.has(game.state.next.colour)).toBe(true);
+
+      for (const angle of angles) {
+        const formerNext = game.state.next.colour;
+        game.aim(angle);
+        expect(game.fire()).toBe(true);
+        flyUntilLanded(game);
+        onField = coloursOf(game.state.grid);
+        if (onField.size === 0) break; // a cleared field may load any colour
+        expect(onField.has(game.state.current.colour)).toBe(true);
+        expect(onField.has(game.state.next.colour)).toBe(true);
+        if (onField.has(formerNext)) expect(game.state.current.colour).toBe(formerNext);
+      }
+    });
+  });
+
+  test('SHOT_05_OneInFlight', () => {
+    const game = startedGame();
+    game.aim(0.2);
+    expect(game.fire()).toBe(true);
+    game.update(STEP_MS);
+    expect(game.state.flying).not.toBeNull();
+    const before = structuredClone({
+      flying: game.state.flying,
+      current: game.state.current,
+      next: game.state.next,
+    });
+
+    expect(game.fire()).toBe(false);
+    expect({
+      flying: game.state.flying,
+      current: game.state.current,
+      next: game.state.next,
+    }).toEqual(before);
+
+    flyUntilLanded(game);
+    expect(game.fire()).toBe(true);
+    expect(game.state.flying).not.toBeNull();
+  });
 });
