@@ -39,6 +39,14 @@ in ARCHITECTURE.md or the plan.
 
 <!-- Entries follow below this line, newest first. -->
 
+## 2026-12-10 Cat head faces the aim
+
+- Type: decision
+- Phase: phase 05
+- What: The cannon's cat head turns so its mouth, holding the current bubble and starting the aiming line, faces the aim and its ears point away from it.
+- Why: The bubble must sit in the mouth without covering the ears (UI-SPEC "Cannon").
+- Cost of change: low
+
 ## 2026-12-10 UI-09 test checks the colour formulas too
 
 - Type: decision
