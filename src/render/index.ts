@@ -81,23 +81,23 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
     ctx.setLineDash([]);
     ctx.beginPath();
     ctx.arc(0, 0, 22, 0, Math.PI * 2);
-    ctx.moveTo(-20, -9);
-    ctx.lineTo(-18, -32);
-    ctx.lineTo(-4, -21);
-    ctx.moveTo(20, -9);
-    ctx.lineTo(18, -32);
-    ctx.lineTo(4, -21);
+    ctx.moveTo(-20, 9);
+    ctx.lineTo(-18, 32);
+    ctx.lineTo(-4, 21);
+    ctx.moveTo(20, 9);
+    ctx.lineTo(18, 32);
+    ctx.lineTo(4, 21);
     for (const side of [-1, 1]) {
       for (const dy of [-5, 0, 5]) {
-        ctx.moveTo(side * 22, -14 + dy + 12);
-        ctx.lineTo(side * 36, -14 + dy * 2 + 12);
+        ctx.moveTo(side * 22, dy);
+        ctx.lineTo(side * 36, dy * 2 + 6);
       }
     }
     ctx.stroke();
     ctx.restore();
   }
 
-  function draw(state: GameState, events: GameEvent[] = [], dtMs = 0) {
+  function draw(state: GameState, events: GameEvent[], dtMs: number) {
     if (!ctx) return;
     animations.add(events, state.grid);
     if (state.phase !== 'paused') animations.advance(dtMs);
