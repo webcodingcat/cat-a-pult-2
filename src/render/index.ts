@@ -96,7 +96,6 @@ export function createRenderer(canvas: HTMLCanvasElement): Renderer {
     ctx.setLineDash([]);
 
     bubble(state.current.colour, px, py);
-    bubble(state.next.colour, px + 64, py + 8);
     if (state.flying) bubble(state.flying.bubble.colour, state.flying.x, state.flying.y);
   }
 
