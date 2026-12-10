@@ -51,6 +51,7 @@ All game logic uses one logical field, independent of the screen:
     refillRows: number;        // 4 rows when the field is cleared
     pointsPopped: number;      // 10 per popped bubble
     pointsFallen: number;      // 20 per fallen bubble
+    keyTurnSpeed: number;      // 90 degrees per second in radians, arrow keys
   }
   ```
 
@@ -136,12 +137,15 @@ All game logic uses one logical field, independent of the screen:
 
 - Purpose: turns Pointer Events and keys into `aim` and `fire`.
 - Interface: `attachInput(canvas, game, renderer, handlers: {
-  onPauseToggle(): void }, maxAngle?: number): () => void` (returns the
-  detach function; `maxAngle` defaults to the config value).
+  onPauseToggle(): void }, maxAngle?: number, keyTurnSpeed?: number): () => void`
+  (returns the detach function; `maxAngle` and `keyTurnSpeed` default to the
+  config values).
   `src/input/controls.ts` exports `controls`, the list of all controls
-  with device (`mouse | keyboard | touch`), input and action; the key
-  handling and the start screen both read it. The pure function `angleFromPoint(x, y, maxAngle?): number` maps a
-  field point to the clamped cannon angle (`src/input/angle.ts`).
+  with device (`mouse | keyboard | touch`), input and action; the start
+  screen reads it. The pure function `angleFromPoint(x, y, maxAngle?): number` maps a
+  field point to the clamped cannon angle (`src/input/angle.ts`); the pure
+  function `turnAngle` (`src/input/turn.ts`) gives the angle after a frame of
+  held arrow keys, clamped to `maxAngle`.
 - Mouse: move aims, click fires. Touch: pointer down and move aim, pointer
   up fires. Keys: ArrowLeft and ArrowRight turn, Space fires, `P` or Escape
   calls `onPauseToggle`. Input never changes the phase itself.
