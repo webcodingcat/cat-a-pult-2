@@ -8,7 +8,8 @@ Play it at https://webcodingcat.github.io/cat-a-pult-2/ (available once the
 first release tag has been deployed).
 
 Press Play on the start screen to begin a round. The start screen lists the
-controls for mouse, keyboard and touch.
+controls of the device in use: touch on a phone or tablet, mouse and keyboard
+otherwise.
 
 ## How to play
 
@@ -87,8 +88,9 @@ phone.
 
 Pushing a tag of the form `vX.Y.Z` (for example `v1.0.0`) runs the Deploy
 workflow (`.github/workflows/deploy.yml`): it installs, builds and publishes
-`dist/` to GitHub Pages. The workflow can also be started by hand from the
-Actions tab. The repository needs Pages enabled with the source "GitHub
+`dist/` to GitHub Pages. To publish an existing version tag again, start
+the workflow by hand on that tag: `gh workflow run deploy.yml --ref vX.Y.Z`
+(a run on a branch is refused, because only tags may deploy). The repository needs Pages enabled with the source "GitHub
 Actions"; the `github-pages` environment must allow the tag pattern `v*`.
 
 ## Structure
