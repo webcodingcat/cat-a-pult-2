@@ -158,7 +158,8 @@ All game logic uses one logical field, independent of the screen:
   over the canvas, by the rules of UI-SPEC.md.
 - Interface: `createScreens(root: HTMLElement, handlers: { onStart(): void;
   onPause(): void; onResume(): void })` with `update(state: GameState,
-  highScore: number)`. Elements carry stable `data-testid` attributes:
+  highScore: number, newHighScore?: boolean)`; `newHighScore` shows
+  "New high score!" on the game-over screen. Elements carry stable `data-testid` attributes:
   `start-screen`, `start-button`, `hud-score`, `hud-timer`,
   `pause-button`, `pause-screen`, `resume-button`, `gameover-screen`,
   `gameover-score`, `gameover-highscore`, `again-button`.
