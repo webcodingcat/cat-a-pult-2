@@ -9,8 +9,8 @@ STATUS: IN_PROGRESS
 - Milestone: 1
 - Phase: -
 - Base branch: wcc/milestone-1
-- Last done: 04 Keyboard, touch and all browsers: arrow keys aim and Space fires on a desktop, dragging aims and lifting fires on a phone without scrolling or zooming, and a complete round passes in all five test browsers.
-- Next: 05 Neon look and cat touch.
+- Last done: 05 Neon look and cat touch: an outlined neon cat head is the cannon and turns with the aim, popping, falling and new rows are animated (fades only with reduced motion), and a unit test keeps the bubble colours distinct and readable.
+- Next: 06 Publication on GitHub Pages.
 
 ## Open manual checks
 
@@ -19,7 +19,10 @@ STATUS: IN_PROGRESS
      phases/<id>/CHECKS.md. /wcc:project walks through them at the end of the
      milestone. -->
 
-- none
+- UI-04 (05): The bubbles glow in loud neon colours on a dark background and can be told apart at a glance.
+- UI-05 (05): The cannon is cat-shaped and the title carries a cat motif in the neon style; a short aiming line shows the direction.
+- UI-06 (05): Popping and falling are shown by short animations.
+- UI-07 (05): On a real phone the game runs smoothly, aiming by finger feels precise and the page neither scrolls nor zooms.
 
 ## Open decisions
 
