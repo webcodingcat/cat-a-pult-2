@@ -9,10 +9,10 @@ and click to fire a bubble; it flies, bounces off the side walls and sticks to
 the field. Popping groups is not built yet, and there is no start screen
 yet, so there is no in-game list of controls.
 
-| Control        | Action           |
-| -------------- | ---------------- |
-| Move the mouse | Aim the cannon   |
-| Click          | Fire             |
+| Control        | Action         |
+| -------------- | -------------- |
+| Move the mouse | Aim the cannon |
+| Click          | Fire           |
 
 ## Prerequisites and setup
 
@@ -40,7 +40,7 @@ npx playwright install
 
 ## Structure
 
-- `src/core/` the game rules (grid, shot flight, popping) without any browser code
+- `src/core/` the game rules (grid, shot flight, landing) without any browser code
 - `src/input/` mouse input and the list of controls (`controls.ts`)
 - `src/render/` canvas drawing and the colour palette
 - `src/config.ts` the tunable game settings
