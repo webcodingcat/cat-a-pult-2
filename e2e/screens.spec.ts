@@ -1,28 +1,11 @@
-import { expect, type Page, test } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { controls } from '../src/input/controls.ts';
-import { press, startRound, state, WAIT, waitForPhase } from './helpers.ts';
+import { frames, press, startRound, state, WAIT, waitForPhase } from './helpers.ts';
 
 const HIGH_SCORE_KEY = 'cat-a-pult-2.highscore';
 // Rows every 200 ms: the round is lost within a few seconds.
 const SHORT_ROUND = '&rowIntervalStartMs=200&rowIntervalMinMs=200';
 const LOSS_WAIT = { timeout: 15_000 };
-
-// Resolves after the page has drawn the given number of animation frames.
-async function frames(page: Page, count: number): Promise<void> {
-  await page.evaluate(
-    (n) =>
-      new Promise<void>((resolve) => {
-        let left = n;
-        const tick = () => {
-          left -= 1;
-          if (left <= 0) resolve();
-          else requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      }),
-    count,
-  );
-}
 
 function firstNumber(text: string | null): number {
   const match = text?.match(/\d+/);
@@ -128,8 +111,7 @@ test.describe('screens', () => {
     const isShown = (device: string) => (coarse ? device === 'touch' : device !== 'touch');
     const shown = controls.filter((c) => isShown(c.device));
     const hidden = controls.filter((c) => !isShown(c.device));
-    // Touch input arrives in phase 04; until then a coarse pointer has no controls to list.
-    if (!coarse) expect(shown.length).toBeGreaterThan(0);
+    expect(shown.length).toBeGreaterThan(0);
 
     for (const control of shown) {
       await expect(start).toContainText(control.input, WAIT);
