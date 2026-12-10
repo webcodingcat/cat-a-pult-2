@@ -1,0 +1,13 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+blob-report/
+.env
+.env.local
+.project/phases/
+.project/research/experiments/
+.project/HANDOVER.md
+.project/FEEDBACK.md
+.claude/settings.local.json
+.DS_Store

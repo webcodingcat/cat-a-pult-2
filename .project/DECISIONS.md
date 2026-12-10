@@ -1,0 +1,160 @@
+# DECISIONS
+
+Every decision Claude takes without asking, and every assumption, is recorded
+here, as long as it holds. Newest entries first.
+
+Format:
+
+```
+## <date> <short title>
+
+- Type: decision | assumption | change | approval
+- Phase: idea | spec | phase <id> | change | feedback | upgrade
+- What: <one sentence>
+- Why: <one sentence>
+- Cost of change: low | medium | high
+- Replaces: <date> <title of the earlier entry>   (only if it replaces one)
+```
+
+The cost is high when a later change needs a migration or breaks something
+others already use: data schema, file and save formats, public URLs and
+interfaces, authentication. Claude never takes such decisions alone. They are
+taken with the approval of the spec or by an answer from the user.
+
+An entry that revokes or changes an earlier one states in full what holds
+now, names the earlier entry under `Replaces:`, and the earlier entry is
+deleted, so this file holds only what is valid.
+
+Keep entries short and their titles telling: phases find the entries
+they need by their titles and do not read this file in full. Details belong
+in ARCHITECTURE.md or the plan.
+
+<!-- Entries follow below this line, newest first. -->
+
+## 2026-12-10 Approval of the spec for milestone 1
+
+- Type: approval
+- Phase: spec
+- What: The user approved the planning as presented: stack, components, 35 requirements with their test levels, six phases, the public address https://webcodingcat.github.io/cat-a-pult-2/, the high score storage format, version tags `vX.Y.Z` and the palette pink, cyan, yellow, orange, violet.
+- Why: The user answered "Freigeben" to the summary.
+- Cost of change: high
+
+## 2026-12-10 High score storage format and version tags
+
+- Type: decision
+- Phase: spec
+- What: The high score is stored in localStorage under the key `cat-a-pult-2.highscore` as a decimal integer; versions are tagged `vX.Y.Z`, starting with `v1.0.0`.
+- Why: The simplest format that survives a reload; changing key or format later drops the players' high scores.
+- Cost of change: high
+
+## 2026-12-10 Bubble colours must contrast with each other
+
+- Type: decision
+- Phase: spec
+- What: The palette is checked by a test: every pair of bubble colours keeps a minimum perceived colour distance and every colour a minimum contrast to the background; the number of colours (planned: five) is limited to what passes.
+- Why: The user said enough contrast between the colours is important to them; colour is the only way to tell bubbles apart.
+- Cost of change: low
+
+## 2026-12-10 Published under the organization webcodingcat
+
+- Type: decision
+- Phase: spec
+- What: The repository is `webcodingcat/cat-a-pult-2` and the game's public address is https://webcodingcat.github.io/cat-a-pult-2/; `gh` acts as the account `SaijSaij`, an admin of that organization.
+- Why: The user said the whole thing should run under WebCodingCat; the first part of the game already lives there.
+- Cost of change: high
+
+## 2026-12-10 Stack: TypeScript, Vite, Canvas 2D without an engine
+
+- Type: decision
+- Phase: spec
+- What: TypeScript 7.0.2, Vite 8.4.2, Node.js 26 LTS, plain Canvas 2D for the field with DOM overlays for screens and HUD, Vitest 5.1.2, Playwright 1.65.2, Biome 2.6.10; no PixiJS or Phaser.
+- Why: About a hundred bubbles need no engine; an engine adds bundle weight and upgrade churn. Biome instead of ESLint because typescript-eslint does not accept TypeScript 7. Versions from the researcher's report of 2026-12-10 (npm registry, GitHub releases). Verified together in E1.
+- Cost of change: medium
+
+## 2026-12-10 Fixed field, scaled to fit
+
+- Type: assumption
+- Phase: spec
+- What: The field has fixed portrait proportions and the same columns and rows on every device, scaled to fit and centred; a sideways phone shows the same field smaller.
+- Why: The game plays the same everywhere and scores stay comparable; a page cannot force portrait.
+- Cost of change: medium
+
+## 2026-12-10 Room for "possible later" only where it is free
+
+- Type: decision
+- Phase: spec
+- What: A bubble carries a kind besides its colour and all tuning values sit in one config; no further extension points for power-ups, difficulty modes or offline play.
+- Why: The target vision is a small game; these two cost nothing and keep special bubbles and difficulty settings possible.
+- Cost of change: low
+
+## 2026-12-10 Light cat touch, colour alone
+
+- Type: decision
+- Phase: idea
+- What: The cannon is cat-shaped and the title has a cat motif, drawn in code; bubbles are told apart by colour alone, without symbols for colour-blind players.
+- Why: The user chose both; Claude had recommended symbols per colour, the user preferred the clean look.
+- Cost of change: medium
+
+## 2026-12-10 Game rules and screens confirmed as proposed
+
+- Type: assumption
+- Phase: idea
+- What: Wall bounce, falling of unconnected bubbles with extra points, a visible loss line above the cannon, preview of the next bubble, a visible timer that gets shorter, cannon colours only from those on the field, start, pause and game-over screens.
+- Why: Claude proposed these details of the genre; the user confirmed the list ("Passt so").
+- Cost of change: low
+
+## 2026-12-10 Controls on desktop and phone
+
+- Type: assumption
+- Phase: idea
+- What: Desktop: mouse aims, click fires, alternatively arrow keys and space bar, with a short aiming line. Phone: drag to aim, lift to fire, portrait, full screen, in the browser; home-screen install, offline play and tablet or landscape layouts are "possible later".
+- Why: Proposed by Claude, confirmed by the user.
+- Cost of change: low
+
+## 2026-12-10 Local high score, no sound, English texts
+
+- Type: assumption
+- Phase: idea
+- What: The high score is stored only in the player's browser (per device), the first version has no sound, and the texts in the game are English.
+- Why: Proposed by Claude to keep the game small and fit a public project; confirmed by the user.
+- Cost of change: low
+
+## 2026-12-10 Browser game for desktop and phone
+
+- Type: change
+- Phase: idea
+- What: The game is played in the browser, on a desktop with mouse and keyboard and on a phone by touch; it is not a native app.
+- Why: The user first chose desktop only and then said the game should also run on phones.
+- Cost of change: medium
+
+## 2026-12-10 Name, repository and publication
+
+- Type: decision
+- Phase: idea
+- What: The game is called "Cat-a-pult 2" (slug `cat-a-pult-2`), public on GitHub under MIT, published as a web page on GitHub Pages.
+- Why: The user chose a public open-source project with a playable link; the name matches the folder.
+- Cost of change: high
+
+## 2026-12-10 Documentation: help in the game and a README
+
+- Type: decision
+- Phase: idea
+- What: Players get a short explanation of the controls on the start screen, developers a concise README.
+- Why: The user chose this as enough for a small game.
+- Cost of change: low
+
+## 2026-12-10 No stack requirements
+
+- Type: decision
+- Phase: idea
+- What: The user sets no requirements for stack or tools; Claude proposes a lean one in Design.
+- Why: The user's answer to the stack question.
+- Cost of change: low
+
+## 2026-12-10 Endless mode with high score, stays a small game
+
+- Type: decision
+- Phase: idea
+- What: One endless mode that ends when the bubbles reach the cannon, with score and high score; no levels, no online features, no growth beyond polish.
+- Why: The user chose it; it fits the timer that adds rows.
+- Cost of change: medium
