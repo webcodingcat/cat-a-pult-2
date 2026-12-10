@@ -38,3 +38,31 @@ export function createGrid(config: GameConfig, random: () => number): Grid {
   }
   return { shift: 0, rows };
 }
+
+// Nearest free cell to a point. With `around` (the bubble that was hit) only
+// free cells touching that bubble count; falls back to all free cells.
+export function nearestFreeCell(
+  grid: Grid,
+  x: number,
+  y: number,
+  around?: { x: number; y: number },
+): { row: number; col: number } | null {
+  let best: { row: number; col: number } | null = null;
+  let bestDist = Number.POSITIVE_INFINITY;
+  for (const restrict of around ? [true, false] : [false]) {
+    for (let row = 0; row < grid.rows.length; row++) {
+      for (let col = 0; col < grid.rows[row].length; col++) {
+        if (grid.rows[row][col]) continue;
+        const c = cellCentre(grid, row, col);
+        if (restrict && around && Math.hypot(c.x - around.x, c.y - around.y) > 32 + 1e-6) continue;
+        const d = Math.hypot(c.x - x, c.y - y);
+        if (d < bestDist) {
+          bestDist = d;
+          best = { row, col };
+        }
+      }
+    }
+    if (best) return best;
+  }
+  return best;
+}

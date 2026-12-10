@@ -127,17 +127,25 @@ describe('core', () => {
       );
       expect(bounce).toBeGreaterThan(1);
 
+      // steps touching a wall contain a reflection and are folded; the ones
+      // between them are straight lines along the angle, mirrored after each wall
+      const nearWall = (x: number) => x < 16 + stepLength || x > 320 - stepLength;
+      let dir = side;
+      let reflected = false;
       for (let i = 1; i < samples.length; i++) {
         const dx = samples[i].x - samples[i - 1].x;
         const dy = samples[i].y - samples[i - 1].y;
         expect(dy).toBeLessThan(0); // always upward
         expect(samples[i].x).toBeGreaterThanOrEqual(16 - 1e-6);
         expect(samples[i].x).toBeLessThanOrEqual(320 + 1e-6);
-        if (i === bounce) continue; // the step that contains the reflection
+        if (nearWall(samples[i - 1].x) || nearWall(samples[i].x)) {
+          reflected = true;
+          continue;
+        }
+        if (reflected) dir = -dir;
+        reflected = false;
         expect(Math.hypot(dx, dy)).toBeCloseTo(stepLength, 3);
-        // straight line along the angle before the wall, mirrored after it
-        const dirX = i < bounce ? Math.sin(angle) : -Math.sin(angle);
-        expect(dx / stepLength).toBeCloseTo(dirX, 3);
+        expect(dx / stepLength).toBeCloseTo(dir * Math.abs(Math.sin(angle)), 3);
         expect(dy / stepLength).toBeCloseTo(-Math.cos(angle), 3);
       }
       // the turn happens at the wall
