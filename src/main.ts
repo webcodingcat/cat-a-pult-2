@@ -13,6 +13,8 @@ document.title = GAME_TITLE;
 const STEP_MS = 1000 / 60;
 const MAX_FRAME_MS = 250;
 const RATIO = 336 / 600;
+// Height of the HUD strip above the playing field, CSS pixels (mirrors --hud-strip).
+const HUD_STRIP_PX = 64;
 
 const params = new URLSearchParams(location.search);
 const testMode = params.has('test');
@@ -67,9 +69,9 @@ const screens = createScreens(field, {
 function layout() {
   const w = area.clientWidth;
   const h = area.clientHeight;
-  const width = Math.max(1, Math.floor(Math.min(w, h * RATIO)));
+  const width = Math.max(1, Math.floor(Math.min(w, (h - HUD_STRIP_PX) * RATIO)));
   field.style.width = `${width}px`;
-  field.style.height = `${Math.round(width / RATIO)}px`;
+  field.style.height = `${Math.round(width / RATIO) + HUD_STRIP_PX}px`;
   renderer.resize();
 }
 window.addEventListener('resize', layout);
