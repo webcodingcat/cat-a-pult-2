@@ -36,6 +36,21 @@ npx playwright install
   one profile with `-- --project=pixel`. They take a few minutes and run
   only locally, not in the CI.
 
+## Test mode
+
+Adding `?test` to the game's URL (for example `./?test&seed=1`) switches on
+a mode used by the browser tests and the screenshot script:
+
+- `seed=<integer>` fixes the random seed, so the field and the bubble colours
+  are the same every time.
+- A query parameter named after a numeric field of `GameConfig` in
+  [`src/config.ts`](../src/config.ts) overrides that setting, for example
+  `rowIntervalStartMs=2000`.
+- `window.__catapult.state()` returns the current game state (see
+  `src/testHook.ts`).
+
+Without `?test` all three are ignored.
+
 ## Trying the game on a phone
 
 In the same Wi-Fi, start the server with `npm run dev -- --host` (or
@@ -74,9 +89,11 @@ the same limit as the mouse.
 - `src/storage.ts` the high score in `localStorage`
 - `src/config.ts` the tunable game settings
 - `src/main.ts` wires the parts and runs the frame loop (fixed game steps, one draw per animation frame); `src/style.css` the page layout
+- `src/testHook.ts` the type of `window.__catapult` for the test mode; `src/title.ts` the game title shared by the page and the screens
 - `scripts/` `screenshot.mjs`, the script behind `npm run screenshot`
 - `docs/` this file and the screenshot shown in the README
 - `.github/workflows/deploy.yml` the release deployment to GitHub Pages
+- `.github/workflows/ci.yml` the CI: lint, unit tests and build on pushes to `main` and `wcc/milestone-*` branches and on pull requests
 - `e2e/` the browser tests
 
 The game is licensed under the [MIT licence](../LICENSE).
