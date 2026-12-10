@@ -183,8 +183,8 @@ All game logic uses one logical field, independent of the screen:
 
 - Purpose: wires the components and runs the loop: `requestAnimationFrame`
   with an accumulator that calls `game.update(1000 / 60)` in fixed steps.
-- Until the start screen exists (phase 03) the app calls `game.start()` on
-  load.
+- A round starts only from the start or game-over screen, through
+  `onStart`; on load the game waits in `ready`.
 - The canvas sits in a `.field` box that carries the layout size; the
   screens get this box as `root`, so their elements are placed over the
   game area.
