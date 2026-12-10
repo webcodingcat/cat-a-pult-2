@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, 'wcc/milestone-*']
+    branches: [main, "wcc/milestone-*"]
   pull_request:
 
 permissions:
