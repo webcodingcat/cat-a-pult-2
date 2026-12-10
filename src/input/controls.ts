@@ -1,0 +1,10 @@
+export interface Control {
+  device: 'mouse' | 'keyboard' | 'touch';
+  input: string;
+  action: string;
+}
+
+export const controls: readonly Control[] = [
+  { device: 'mouse', input: 'Move the mouse', action: 'Aim the cannon' },
+  { device: 'mouse', input: 'Click', action: 'Fire' },
+];

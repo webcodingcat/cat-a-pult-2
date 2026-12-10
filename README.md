@@ -4,7 +4,15 @@ A small neon bubble shooter for the browser: aim the cannon, fire, and pop
 groups of three or more bubbles of the same colour before the rows reach
 the bottom. It runs on desktop and phone browsers as a static page.
 
-The game is under construction; this README describes what is built so far.
+The game is under construction. Today you can aim the cannon with the mouse
+and click to fire a bubble; it flies, bounces off the side walls and sticks to
+the field. Popping groups is not built yet, and there is no start screen
+yet, so there is no in-game list of controls.
+
+| Control        | Action         |
+| -------------- | -------------- |
+| Move the mouse | Aim the cannon |
+| Click          | Fire           |
 
 ## Prerequisites and setup
 
@@ -32,8 +40,12 @@ npx playwright install
 
 ## Structure
 
-- `src/` the game (TypeScript)
-- `e2e/` the browser tests
+- `src/core/` the game rules (grid, shot flight, landing) without any browser code
+- `src/input/` mouse input and the list of controls (`controls.ts`)
+- `src/render/` canvas drawing and the colour palette
+- `src/config.ts` the tunable game settings
+- `src/main.ts` wires the parts and runs the frame loop; `src/style.css` the page layout
+- `e2e/` the browser tests; unit tests sit next to the code (`*.test.ts`)
 - `.project/` the planning documents
 
 ## Licence

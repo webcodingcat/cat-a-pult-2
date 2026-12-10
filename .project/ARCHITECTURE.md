@@ -104,7 +104,10 @@ All game logic uses one logical field, independent of the screen:
 
   Helpers exported for render and input: `cellCentre(grid, row, col)`,
   `FIELD` (`{ width: 336, height: 600, lossLineY: 432, cannon: {x, y},
-  bubbleRadius: 16 }`).
+  bubbleRadius: 16 }`), `ROW_HEIGHT`, and `GRID_ROWS` (22: the grid holds
+  enough rows to reach the bottom of the field from the start).
+  `src/core/random.ts` exports `createRandom(seed): () => number`
+  (mulberry32), the only source of randomness in core.
 - `update` moves the flying bubble in sub-steps small enough not to skip a
   cell, so the result does not depend on the frame rate.
 - Depends on: config
@@ -129,11 +132,12 @@ All game logic uses one logical field, independent of the screen:
 
 - Purpose: turns Pointer Events and keys into `aim` and `fire`.
 - Interface: `attachInput(canvas, game, renderer, handlers: {
-  onPauseToggle(): void }): () => void` (returns the detach function).
+  onPauseToggle(): void }, maxAngle?: number): () => void` (returns the
+  detach function; `maxAngle` defaults to the config value).
   `src/input/controls.ts` exports `controls`, the list of all controls
   with device (`mouse | keyboard | touch`), input and action; the key
-  handling and the start screen both read it. The pure function `angleFromPoint(x, y): number` maps a
-  field point to the cannon angle.
+  handling and the start screen both read it. The pure function `angleFromPoint(x, y, maxAngle?): number` maps a
+  field point to the clamped cannon angle (`src/input/angle.ts`).
 - Mouse: move aims, click fires. Touch: pointer down and move aim, pointer
   up fires. Keys: ArrowLeft and ArrowRight turn, Space fires, `P` or Escape
   calls `onPauseToggle`. Input never changes the phase itself.
@@ -179,7 +183,8 @@ All game logic uses one logical field, independent of the screen:
 - Test mode: with `?test` in the URL the seed comes from `seed=<int>`,
   config values may be overridden by query parameters of the same name
   (for example `rowIntervalStartMs=500`), and `window.__catapult = {
-  state(): GameState }` is exposed for end-to-end tests. Without `?test`
+  state(): GameState }` is exposed for end-to-end tests (its type and the
+  global declaration live in `src/testHook.ts`). Without `?test`
   the seed is taken from the clock and nothing is exposed.
 - Depends on: all
 
