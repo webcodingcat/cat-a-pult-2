@@ -34,8 +34,9 @@ it is built.
 ## Spacing and grid
 
 - Base unit: 4 px; steps used: 8, 16, 24, 32
-- The game area keeps the proportions 336:600, is scaled to the largest size
-  that fits the viewport (`100dvh`, with safe-area insets) and centred; the
+- The game area is the HUD strip (64 px) above the playing field; the field
+  keeps the proportions 336:600 and is scaled to the largest size that,
+  together with the strip, fits the viewport (`100dvh`, with safe-area insets) and centred; the
   rest of the page is background
 - No breakpoints: the same layout at every size
 
