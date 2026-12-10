@@ -108,6 +108,10 @@ All game logic uses one logical field, independent of the screen:
   enough rows to reach the bottom of the field from the start).
   `src/core/random.ts` exports `createRandom(seed): () => number`
   (mulberry32), the only source of randomness in core.
+  `src/core/rules.ts` (re-exported from the index) holds the pure rules on
+  a grid: `neighbours`, `findGroup`, `findFloating`, `coloursOnField`,
+  `pickBubble`, `resolveLanding` (returns a `Resolution` of popped and
+  fallen `Cell`s and points) and `reloadColours`.
 - `update` moves the flying bubble in sub-steps small enough not to skip a
   cell, so the result does not depend on the frame rate.
 - Depends on: config
@@ -180,6 +184,9 @@ All game logic uses one logical field, independent of the screen:
   with an accumulator that calls `game.update(1000 / 60)` in fixed steps.
 - Until the start screen exists (phase 03) the app calls `game.start()` on
   load.
+- The canvas sits in a `.field` box that carries the layout size; the
+  screens get this box as `root`, so their elements are placed over the
+  game area.
 - Test mode: with `?test` in the URL the seed comes from `seed=<int>`,
   config values may be overridden by query parameters of the same name
   (for example `rowIntervalStartMs=500`), and `window.__catapult = {
