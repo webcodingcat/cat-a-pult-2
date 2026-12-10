@@ -1,6 +1,7 @@
 import type { GameConfig } from '../config.ts';
 import { createGrid, randomBubble } from './grid.ts';
 import { createRandom } from './random.ts';
+import { aim, fire, step } from './shot.ts';
 import type { Game, GameEvent, GameState } from './types.ts';
 
 export { cellCentre, createGrid, FIELD, GRID_ROWS, offset, ROW_HEIGHT } from './grid.ts';
@@ -22,6 +23,8 @@ export function createGame(config: GameConfig, seed: number): Game {
     elapsedMs: 0,
   };
 
+  const pending: GameEvent[] = [];
+
   return {
     state,
     start() {
@@ -37,14 +40,18 @@ export function createGame(config: GameConfig, seed: number): Game {
       state.phase = 'playing';
     },
     // filled by 01-02
-    aim() {},
+    aim: (angle) => aim(state, config, angle),
     fire() {
-      return false;
+      const fired = fire(state, config, random);
+      if (fired) pending.push({ type: 'fired' });
+      return fired;
     },
     pause() {},
     resume() {},
-    update(): GameEvent[] {
-      return [];
+    update(dtMs): GameEvent[] {
+      const events = pending.splice(0);
+      step(state, dtMs, events);
+      return events;
     },
   };
 }
