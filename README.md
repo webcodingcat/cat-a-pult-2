@@ -4,6 +4,9 @@ A small neon bubble shooter for the browser: aim the cannon, fire, and pop
 groups of three or more bubbles of the same colour before the rows reach
 the bottom. It runs on desktop and phone browsers as a static page.
 
+Play it at https://webcodingcat.github.io/cat-a-pult-2/ (available once the
+first release tag has been deployed).
+
 Press Play on the start screen to begin a round. The start screen lists the
 controls for mouse, keyboard and touch.
 
@@ -80,6 +83,14 @@ To try the game on a phone in the same Wi-Fi, start the server with
 open the "Network" address it prints, followed by `/cat-a-pult-2/`, on the
 phone.
 
+## Releases
+
+Pushing a tag of the form `vX.Y.Z` (for example `v1.0.0`) runs the Deploy
+workflow (`.github/workflows/deploy.yml`): it installs, builds and publishes
+`dist/` to GitHub Pages. The workflow can also be started by hand from the
+Actions tab. The repository needs Pages enabled with the source "GitHub
+Actions"; the `github-pages` environment must allow the tag pattern `v*`.
+
 ## Structure
 
 - `src/core/` the game rules (grid, shot flight, landing, popping and falling in `rules.ts`, the row timer and loss in `round.ts`) without any browser code
@@ -89,6 +100,7 @@ phone.
 - `src/storage.ts` the high score in `localStorage`
 - `src/config.ts` the tunable game settings
 - `src/main.ts` wires the parts and runs the frame loop (fixed game steps, one draw per animation frame); `src/style.css` the page layout
+- `.github/workflows/deploy.yml` the release deployment to GitHub Pages
 - `e2e/` the browser tests; unit tests sit next to the code (`*.test.ts`)
 
 ## Licence
