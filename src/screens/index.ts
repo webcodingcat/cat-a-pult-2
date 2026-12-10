@@ -80,6 +80,7 @@ export function createScreens(root: HTMLElement, handlers: ScreenHandlers): Scre
   const overScore = el('p', '', 'gameover-score');
   const overHigh = el('p', 'muted', 'gameover-highscore');
   const overNew = el('p', 'new-high', undefined, 'New high score!');
+  overNew.hidden = true;
   const againButton = button('again-button', 'Play again', handlers.onStart);
   const over = overlay(
     'gameover-screen',
