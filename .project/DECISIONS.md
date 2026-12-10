@@ -47,6 +47,38 @@ in ARCHITECTURE.md or the plan.
 
 <!-- Entries follow below this line, newest first. -->
 
+## 2026-12-10 Documentation tests follow the player README split
+
+- Type: decision
+- Phase: phase 07
+- What: The DOC-01 and DOC-02 tests now read `docs/DEVELOPMENT.md` and both documents, a new DOC-04 test checks the README shows a real PNG and names no npm script, and the DOC-03 browser test stays as it is.
+- Why: The phase-07 wording of DOC-01 and DOC-02 moved the developer content out of the README.
+- Cost of change: low
+
+## 2026-12-10 Screenshot made by a rerunnable script
+
+- Type: assumption
+- Phase: phase 07
+- What: `npm run screenshot` builds the game and takes `docs/screenshot.png` at the start of a round with seed 1, phone size 420x720 at double density; the README shows it about 360 pixels wide.
+- Why: The picture must come from the game itself and should be easy to renew when the look changes.
+- Cost of change: low
+
+## 2026-12-10 README play link without the release note
+
+- Type: assumption
+- Phase: phase 07
+- What: The README states the play link plainly, without the note that it works only after the first release tag.
+- Why: The release with v1.0.0 follows directly after phase 07.
+- Cost of change: low
+
+## 2026-12-10 All developer detail moves to DEVELOPMENT.md
+
+- Type: assumption
+- Phase: phase 07
+- What: The README keeps description, how to play and the controls; setup, scripts, tests, phone preview, releases, structure, tuning and renewing the screenshot go to `docs/DEVELOPMENT.md`.
+- Why: The user wants the README for players only.
+- Cost of change: low
+
 ## 2026-12-10 Deploy only on strict version tags
 
 - Type: decision
