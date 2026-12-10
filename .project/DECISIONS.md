@@ -6,6 +6,14 @@ here, as long as it holds. Newest entries first.
 Format:
 
 ```
+## 2026-12-10 Q1: WebKit test browser reinstalled on the user's approval
+
+- Type: approval
+- Phase: change
+- What: The user approved `npx playwright install webkit`; it ran and found the browser already installed, and the full browser run at the close of phase 04 passes in WebKit, the mouse test CTRL_01 included, so Q1 is closed without further action.
+- Why: The user answered Q1 with yes; the earlier failure of simulated mouse moves in WebKit no longer shows.
+- Cost of change: low
+
 ## <date> <short title>
 
 - Type: decision | assumption | change | approval
