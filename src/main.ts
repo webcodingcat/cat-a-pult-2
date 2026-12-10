@@ -53,18 +53,16 @@ function start() {
   game.start();
   screens.update(game.state, highScore, newHighScore);
 }
-function pause() {
-  if (game.state.phase === 'playing') game.pause();
-}
-function resume() {
-  if (game.state.phase === 'paused') game.resume();
-}
 function togglePause() {
   if (game.state.phase === 'playing') game.pause();
   else if (game.state.phase === 'paused') game.resume();
 }
 
-const screens = createScreens(field, { onStart: start, onPause: pause, onResume: resume });
+const screens = createScreens(field, {
+  onStart: start,
+  onPause: () => game.pause(),
+  onResume: () => game.resume(),
+});
 
 function layout() {
   const w = area.clientWidth;
