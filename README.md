@@ -75,6 +75,11 @@ npx playwright install
 | `npm test`          | Runs the unit tests with Vitest                                                                                           |
 | `npm run test:e2e`  | Builds the game and runs the browser tests with Playwright in Chromium, Firefox and WebKit, on desktop and phone profiles |
 
+To try the game on a phone in the same Wi-Fi, start the server with
+`npm run dev -- --host` (or `npm run preview -- --host` after a build) and
+open the "Network" address it prints, followed by `/cat-a-pult-2/`, on the
+phone.
+
 ## Structure
 
 - `src/core/` the game rules (grid, shot flight, landing, popping and falling in `rules.ts`, the row timer and loss in `round.ts`) without any browser code
