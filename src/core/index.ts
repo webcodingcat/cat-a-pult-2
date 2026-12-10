@@ -30,6 +30,7 @@ export function createGame(config: GameConfig, seed: number): Game {
   return {
     state,
     start() {
+      if (state.phase !== 'ready' && state.phase !== 'over') return;
       state.grid = createGrid(config, random);
       state.current = pickBubble(state.grid, config, random);
       state.next = pickBubble(state.grid, config, random);
