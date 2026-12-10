@@ -31,6 +31,14 @@ in ARCHITECTURE.md or the plan.
 
 <!-- Entries follow below this line, newest first. -->
 
+## 2026-12-10 Repository created public, Node.js 24 instead of 26
+
+- Type: change
+- Phase: spec
+- What: The repository webcodingcat/cat-a-pult-2 was created public from the start, and the project uses Node.js 24 LTS (24.6 or newer) instead of 26.
+- Why: The user said "create the repo public directly" and "we use Node 24, that is fine": it is the default on their machine and satisfies every tool of the stack.
+- Cost of change: low
+
 ## 2026-12-10 Approval of the spec for milestone 1
 
 - Type: approval

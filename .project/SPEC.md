@@ -5,11 +5,12 @@ Goals and non-goals are in IDEA.md, the requirements in REQUIREMENTS.md.
 ## Stack
 
 - TypeScript 7.0.2; type check with `tsc --noEmit` (the binary comes with
-  the npm package `typescript`); `@types/node` 26.x (E1)
+  the npm package `typescript`); `@types/node` 24.x (E1)
 - No tool that loads the TypeScript JS API (ESLint with typescript-eslint,
   ts-node, ts-jest): TypeScript 7 no longer provides it
-- Node.js 26 LTS, npm; `.nvmrc` with `26` and `"engines": { "node":
-  ">=26" }` in package.json (E4)
+- Node.js 24 LTS (24.6 or newer), npm; `.nvmrc` with `24` and `"engines":
+  { "node": ">=24" }` in package.json; chosen by the user over the newer
+  LTS line 26 because it is the default on their machine (E4)
 - Vite 8.4.2 as dev server and build, `base: '/cat-a-pult-2/'`
 - Rendering: Canvas 2D API without an engine for the field; DOM elements
   over the canvas for the screens and the HUD
@@ -34,9 +35,8 @@ Goals and non-goals are in IDEA.md, the requirements in REQUIREMENTS.md.
 ## Machine prerequisites
 
 - Elevated rights (administrator, root): none
-- Node.js 26 with npm must be the `node` on PATH. On the user's machine
-  Node 26 is installed by Homebrew, but nvm puts v24 first (E4); the setup
-  settles this.
+- Node.js 24 with npm as the `node` on PATH (on the user's machine: nvm
+  default v24.6.0)
 - The Playwright browsers (`npx playwright install`)
 
 ## Repository

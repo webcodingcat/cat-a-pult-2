@@ -124,4 +124,20 @@ conversation, ask when something is unclear.
 
 ## Build and test commands
 
-<filled in by the setup of /wcc:project>
+Node.js 24 is required (`node --version`).
+
+- Lint and format check: `npm run lint`; on one directory or file:
+  `npx biome check src/core`; apply fixes: `npm run format`
+- Fast tests (unit, seconds): `npm test`; on one directory or file:
+  `npx vitest run src/core`; by test name: `npx vitest run -t "<name>"`
+- Build (type check and bundle): `npm run build`; types only:
+  `npm run typecheck`
+- End-to-end tests (real browsers, five profiles: chromium, firefox,
+  webkit, iphone, pixel; they build the game first and take up to a few
+  minutes, time limit 10 minutes, each test is logged as it ends):
+  `npm run test:e2e`; filter by test name: append `-- -g "<regexp>"`; one
+  profile: append `-- --project=pixel`. They run only locally, not in the
+  CI.
+- Pushing: SSH to GitHub does not work from a sandboxed session. Push with
+  `git -c credential.helper= -c credential.helper='!gh auth git-credential'
+  push https://SaijSaij@github.com/webcodingcat/cat-a-pult-2.git <branch>`.

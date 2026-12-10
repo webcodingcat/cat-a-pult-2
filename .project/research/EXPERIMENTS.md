@@ -116,7 +116,7 @@ Consequence: tests navigate with relative URLs (`./?test&seed=1`).
 
 ## E4 Node.js 26 is available on the user's machine
 
-- Result: confirmed, with a PATH pitfall
+- Result: confirmed, with a PATH pitfall; the user then chose Node 24
 - Checked on: 2026-12-10
 - By: experiment
 - Status: valid
@@ -131,6 +131,7 @@ node --version                     # v24.6.0 (nvm, first on PATH)
 Observed: Node 26.14.0 is installed by Homebrew, but nvm's v24.6.0 comes
 first on PATH. The Playwright 1.65.2 browsers are already installed.
 
-Consequence: the project gets `.nvmrc` with `26` and `engines.node >= 26`;
-CI uses `node-version: 26`. Locally either `nvm install 26` or Homebrew's
-node first on PATH; the setup settles it with the user.
+Consequence: on 2026-12-10 the user decided to use Node 24, the nvm default
+(v24.6.0), which satisfies Vite 8, Vitest 5 and Playwright 1.65. The
+project gets `.nvmrc` with `24` and `engines.node >= 24`; CI uses
+`node-version: 24`; `@types/node` is 24.x.

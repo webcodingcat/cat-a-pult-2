@@ -198,7 +198,8 @@ special bubbles, and `GameConfig` allows difficulty settings.
 Details and how to repeat each check: `research/EXPERIMENTS.md`.
 
 - TypeScript 7.0.2 works with Vite 8.4.2, Vitest 5.1.2, Playwright 1.65.2
-  and Biome 2.6.10 on Node 26: confirmed (E1). None of them loads the
+  and Biome 2.6.10: confirmed (E1, on Node 26; repeated on Node 24 by
+  the setup). None of them loads the
   TypeScript JS API.
 - A touch drag can be tested end to end: confirmed with limits (E2). On
   Chromium with a Pixel profile, real touch input through CDP
@@ -209,5 +210,4 @@ Details and how to repeat each check: `research/EXPERIMENTS.md`.
 - The end-to-end tests run against `vite build && vite preview` under
   `/cat-a-pult-2/`: confirmed (E3). Tests navigate with relative URLs
   (`./?test&seed=1`).
-- Node.js 26 is available on the user's machine: confirmed, but not first
-  on PATH (E4).
+- The project runs on Node.js 24, the default on the user's machine (E4).
