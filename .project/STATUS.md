@@ -9,8 +9,8 @@ STATUS: MANUAL_CHECK
 - Milestone: 1
 - Phase: -
 - Base branch: wcc/milestone-1
-- Last done: 07 Player README and developer documentation: README.md speaks to players with a screenshot (`npm run screenshot` renews it), `docs/DEVELOPMENT.md` holds setup, scripts, tests, test mode, phone preview, releases and structure.
-- Next: F1 Feedback fixes: the HUD covers the top rows of bubbles, found by the user before the release; then the release with the first tag v1.0.0.
+- Last done: F1 Feedback fixes: the HUD has a 64 px strip of its own above the playing field, no bubble is drawn under it, and the README screenshot shows the new layout.
+- Next: Milestone 1 is built and tagged `wcc-milestone-1`; the manual check of the HUD strip is open, then the release with the first tag v1.0.0.
 
 ## Open manual checks
 
