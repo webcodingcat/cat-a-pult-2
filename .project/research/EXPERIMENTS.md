@@ -180,6 +180,7 @@ patching `Storage.prototype` methods leaves property access working.
 - Assumption: `docs/screenshot.png` can be taken from the built game during
   a round without a new dependency, and GitHub renders it from a relative
   link in README.md
+- Result: confirmed
 - Checked on: 2026-12-10, Playwright 1.65.2 (chromium), Vite 8.4.2, Node 24
 - By: experiment (the screenshot), reading the GitHub documentation (the
   relative image link)
