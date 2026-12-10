@@ -4,9 +4,8 @@ A small neon bubble shooter for the browser: aim the cannon, fire, and pop
 groups of three or more bubbles of the same colour before the rows reach
 the bottom. It runs on desktop and phone browsers as a static page.
 
-Press Play on the start screen to begin a round. The game is still growing:
-there is no touch control yet, so on a phone the start screen lists no
-controls and you cannot aim or fire.
+Press Play on the start screen to begin a round. The start screen lists the
+controls for mouse, keyboard and touch.
 
 ## How to play
 
@@ -31,11 +30,20 @@ Both always have a colour that is still on the field.
 - The Pause button or the keys P and Escape pause the round; the timer stops
   until you resume.
 
-| Control        | Action           |
-| -------------- | ---------------- |
-| Move the mouse | Aim the cannon   |
-| Click          | Fire             |
-| P or Escape    | Pause and resume |
+| Device   | Control                      | Action           |
+| -------- | ---------------------------- | ---------------- |
+| Mouse    | Move the mouse               | Aim the cannon   |
+| Mouse    | Click                        | Fire             |
+| Keyboard | Left and Right arrow keys    | Aim the cannon   |
+| Keyboard | Space                        | Fire             |
+| Keyboard | P or Escape                  | Pause and resume |
+| Touch    | Drag a finger over the field | Aim the cannon   |
+| Touch    | Lift the finger              | Fire             |
+| Touch    | Pause button                 | Pause and resume |
+
+Holding an arrow key turns the cannon at a steady speed (90 degrees per
+second, `keyTurnSpeed` in `src/config.ts`) up to the same limit as the mouse.
+On a phone the page does not scroll or zoom while you play.
 
 ## Prerequisites and setup
 
@@ -64,7 +72,7 @@ npx playwright install
 ## Structure
 
 - `src/core/` the game rules (grid, shot flight, landing, popping and falling in `rules.ts`, the row timer and loss in `round.ts`) without any browser code
-- `src/input/` mouse and keyboard input and the list of controls (`controls.ts`)
+- `src/input/` mouse, keyboard and touch input (`turn.ts` for key turning) and the list of controls (`controls.ts`)
 - `src/render/` canvas drawing and the colour palette
 - `src/screens/` the HUD (score, next-row timer, pause button) and the start, pause and game-over screens
 - `src/storage.ts` the high score in `localStorage`
