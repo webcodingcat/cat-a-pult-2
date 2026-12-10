@@ -31,6 +31,126 @@ in ARCHITECTURE.md or the plan.
 
 <!-- Entries follow below this line, newest first. -->
 
+## 2026-12-10 Small interface additions in phase 01
+
+- Type: decision
+- Phase: phase 01
+- What: Phase 01 adds createRandom(seed), GRID_ROWS, ROW_HEIGHT, an optional maxAngle for angleFromPoint, the Control type and controls list, and src/testHook.ts with the window.__catapult type.
+- Why: Tests and several plans need them, and they only extend the architecture.
+- Cost of change: low
+
+## 2026-12-10 Core tests use config overrides
+
+- Type: decision
+- Phase: phase 01
+- What: The core tests drive createGame with config overrides, for example startRows 0 for an empty field.
+- Why: Uses only the public interface and needs no extra test hook.
+- Cost of change: low
+
+## 2026-12-10 Scaling tested in the browser only
+
+- Type: decision
+- Phase: phase 01
+- What: The renderer gets no unit tests; GRID-02 scaling is proven by the browser test and colour contrast waits for UI-09 in phase 05.
+- Why: One test per promise at the cheapest level that proves it.
+- Cost of change: low
+
+## 2026-12-10 Page layout belongs to the app
+
+- Type: decision
+- Phase: phase 01
+- What: index.html and src/style.css belong to the app component, not the renderer.
+- Why: Keeps parallel plans on separate files.
+- Cost of change: low
+
+## 2026-12-10 Starting field of six full rows
+
+- Type: assumption
+- Phase: phase 01
+- What: A round starts with six full rows of ten bubbles, each in a random one of the five palette colours.
+- Why: The requirements name no starting layout and full rows are the simplest that fits.
+- Cost of change: low
+
+## 2026-12-10 Touch distance of a flying bubble
+
+- Type: assumption
+- Phase: phase 01
+- What: A flying bubble touches another when their centres are one diameter (32) apart or closer, without extra leeway.
+- Why: The simplest rule that keeps bubbles from slipping through gaps.
+- Cost of change: low
+
+## 2026-12-10 Landing snaps to nearest free cell
+
+- Type: assumption
+- Phase: phase 01
+- What: A stopping bubble snaps to the nearest free grid cell, else to the nearest free neighbour of the bubble it hit.
+- Why: The simplest snapping rule that always finds a cell.
+- Cost of change: low
+
+## 2026-12-10 Phase 01 bubbles only land
+
+- Type: assumption
+- Phase: phase 01
+- What: Until phase 02 and 03 landed bubbles only stay: nothing pops, falls or scores, and nothing ends the round.
+- Why: Popping, falling and losing belong to later phases.
+- Cost of change: low
+
+## 2026-12-10 Cannon loads any colour until phase 02
+
+- Type: assumption
+- Phase: phase 01
+- What: After each shot the cannon loads a random colour of all five; the preview and the on-field colour rule come in phase 02.
+- Why: SHOT-04 belongs to phase 02.
+- Cost of change: low
+
+## 2026-12-10 Cannon angle clamped
+
+- Type: assumption
+- Phase: phase 01
+- What: When the mouse is level with or below the cannon, the cannon stays at its furthest angle on that side.
+- Why: The cannon must never point sideways or down.
+- Cost of change: low
+
+## 2026-12-10 Mouse acts only over the field
+
+- Type: assumption
+- Phase: phase 01
+- What: Moving or clicking in the margins around the field neither aims nor fires.
+- Why: The simplest mapping that avoids surprising shots outside the game.
+- Cost of change: low
+
+## 2026-12-10 Click during flight ignored
+
+- Type: assumption
+- Phase: phase 01
+- What: A click while a bubble is flying does nothing.
+- Why: The interface requires one bubble in flight; its test comes with SHOT-05.
+- Cost of change: low
+
+## 2026-12-10 Plain look until phase 05
+
+- Type: assumption
+- Phase: phase 01
+- What: Until phase 05 bubbles are plain filled circles, the cannon a simple barrel with a short aiming line, without loss line, HUD or cat.
+- Why: The neon look and cat touch belong to phase 05.
+- Cost of change: low
+
+## 2026-12-10 Sharp drawing and refit on resize
+
+- Type: assumption
+- Phase: phase 01
+- What: The field is drawn at the screen's pixel density and refitted when the window is resized or the phone turned.
+- Why: Keeps the scaled field sharp and fitting on every screen.
+- Cost of change: low
+
+## 2026-12-10 README gets how to play in phase 01
+
+- Type: assumption
+- Phase: phase 01
+- What: The README gains a short how-to-play section and lists the new source folders.
+- Why: DOC-01 asks the README to explain the game; the in-game help waits for phase 03.
+- Cost of change: low
+
 ## 2026-12-10 Repository created public, Node.js 24 instead of 26
 
 - Type: change
