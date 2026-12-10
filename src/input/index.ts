@@ -53,7 +53,15 @@ export function attachInput(
     const dir = direction();
     if (dir === 0) return;
     if (game.state.phase === 'playing') {
-      game.aim(turnAngle(game.state.angle, dir, now - lastT, keyTurnSpeed, maxAngle));
+      game.aim(
+        turnAngle(
+          game.state.angle,
+          dir,
+          Math.min(100, Math.max(0, now - lastT)),
+          keyTurnSpeed,
+          maxAngle,
+        ),
+      );
     }
     lastT = now;
     raf = requestAnimationFrame(tick);
@@ -83,6 +91,7 @@ export function attachInput(
   const onKeyUp = (e: KeyboardEvent) => {
     if (e.key === 'ArrowLeft') left = false;
     if (e.key === 'ArrowRight') right = false;
+    startLoop();
   };
   const onBlur = () => {
     left = false;
