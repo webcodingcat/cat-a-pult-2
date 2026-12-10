@@ -1,6 +1,8 @@
+import { defaultConfig } from '../config.ts';
 import type { Game } from '../core/index.ts';
 import type { Renderer } from '../render/index.ts';
 import { angleFromPoint } from './angle.ts';
+import { turnAngle } from './turn.ts';
 
 export interface InputHandlers {
   onPauseToggle(): void;
@@ -12,6 +14,7 @@ export function attachInput(
   renderer: Renderer,
   handlers: InputHandlers,
   maxAngle?: number,
+  keyTurnSpeed = defaultConfig.keyTurnSpeed,
 ): () => void {
   const aimAt = (e: PointerEvent) => {
     const p = renderer.toField(e.clientX, e.clientY);
@@ -25,14 +28,60 @@ export function attachInput(
     aimAt(e);
     game.fire();
   };
+  let left = false;
+  let right = false;
+  let raf = 0;
+  let lastT = 0;
+  const direction = (): -1 | 0 | 1 => (left === right ? 0 : left ? -1 : 1);
+  const tick = (now: number) => {
+    raf = 0;
+    const dir = direction();
+    if (dir === 0) return;
+    if (game.state.phase === 'playing') {
+      game.aim(turnAngle(game.state.angle, dir, now - lastT, keyTurnSpeed, maxAngle));
+    }
+    lastT = now;
+    raf = requestAnimationFrame(tick);
+  };
+  const startLoop = () => {
+    if (raf || direction() === 0) return;
+    lastT = performance.now();
+    raf = requestAnimationFrame(tick);
+  };
   const onKey = (e: KeyboardEvent) => {
+    const playing = game.state.phase === 'playing';
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      if (playing) e.preventDefault();
+      if (e.key === 'ArrowLeft') left = true;
+      else right = true;
+      startLoop();
+      return;
+    }
+    if (e.key === ' ') {
+      if (playing) e.preventDefault();
+      if (!e.repeat && playing) game.fire();
+      return;
+    }
     if (e.repeat) return;
     if (e.key === 'p' || e.key === 'P' || e.key === 'Escape') handlers.onPauseToggle();
   };
+  const onKeyUp = (e: KeyboardEvent) => {
+    if (e.key === 'ArrowLeft') left = false;
+    if (e.key === 'ArrowRight') right = false;
+  };
+  const onBlur = () => {
+    left = false;
+    right = false;
+  };
   window.addEventListener('keydown', onKey);
+  window.addEventListener('keyup', onKeyUp);
+  window.addEventListener('blur', onBlur);
   canvas.addEventListener('pointermove', onMove);
   canvas.addEventListener('pointerup', onUp);
   return () => {
+    if (raf) cancelAnimationFrame(raf);
+    window.removeEventListener('keyup', onKeyUp);
+    window.removeEventListener('blur', onBlur);
     window.removeEventListener('keydown', onKey);
     canvas.removeEventListener('pointermove', onMove);
     canvas.removeEventListener('pointerup', onUp);

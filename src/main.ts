@@ -75,7 +75,14 @@ function layout() {
 window.addEventListener('resize', layout);
 layout();
 
-attachInput(canvas, game, renderer, { onPauseToggle: togglePause }, config.maxAngle);
+attachInput(
+  canvas,
+  game,
+  renderer,
+  { onPauseToggle: togglePause },
+  config.maxAngle,
+  config.keyTurnSpeed,
+);
 if (testMode) window.__catapult = { state: () => game.state };
 
 let last = performance.now();
