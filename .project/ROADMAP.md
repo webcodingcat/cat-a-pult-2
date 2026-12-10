@@ -11,14 +11,7 @@
 - [x] 01 Field and first shot (GRID-01, GRID-02, SHOT-01, SHOT-02, SHOT-03, CTRL-01, PLAT-03)
 - [x] 02 Popping, falling, points (RULE-01, RULE-02, RULE-03, SHOT-04, SHOT-05)
 - [x] 03 The round (ROUND-01, ROUND-02, ROUND-03, ROUND-04, ROUND-05, ROUND-06, UI-01, UI-02, UI-03)
-- [ ] 04 Keyboard, touch and all browsers. Requirements: CTRL-02, CTRL-03,
-      PLAT-01, PLAT-02. Depends on: 03.
-      Success criteria:
-      1. Arrow keys and space bar play the game on a desktop.
-      2. On a phone-sized touch screen, dragging aims and lifting fires,
-         without the page scrolling or zooming.
-      3. A complete round passes in Chrome, Firefox and Safari (WebKit) on a
-         desktop and in two phone-sized touch browsers.
+- [x] 04 Keyboard, touch and all browsers (CTRL-02, CTRL-03, PLAT-01, PLAT-02)
 - [ ] 05 Neon look and cat touch. Requirements: UI-04, UI-05, UI-06, UI-07,
       UI-09.
       Depends on: 03.

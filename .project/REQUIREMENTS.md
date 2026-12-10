@@ -161,10 +161,10 @@ until a milestone takes it in.
 | UI-01 | 03 | x |
 | UI-02 | 03 | x |
 | UI-03 | 03 | x |
-| CTRL-02 | 04 | |
-| CTRL-03 | 04 | |
-| PLAT-01 | 04 | |
-| PLAT-02 | 04 | |
+| CTRL-02 | 04 | x |
+| CTRL-03 | 04 | x |
+| PLAT-01 | 04 | x |
+| PLAT-02 | 04 | x |
 | UI-04 | 05 | |
 | UI-05 | 05 | |
 | UI-06 | 05 | |
