@@ -4,10 +4,9 @@ A small neon bubble shooter for the browser: aim the cannon, fire, and pop
 groups of three or more bubbles of the same colour before the rows reach
 the bottom. It runs on desktop and phone browsers as a static page.
 
-The game is under construction. Today you can aim the cannon with the mouse
-and click to fire a bubble; it flies, bounces off the side walls and sticks to
-the field. There is no start screen yet, so there is no in-game list of
-controls.
+Press Play on the start screen to begin a round. The game is still growing:
+there is no touch control yet, so on a phone the start screen lists no
+controls and you cannot aim or fire.
 
 ## How to play
 
@@ -21,12 +20,22 @@ Both always have a colour that is still on the field.
 - Each popped bubble scores 10 points, each fallen bubble 20. The score
   shows in the top-left corner. A shot that pops nothing scores nothing.
 - You cannot fire while a bubble is in flight.
-- Losing and refilling the field are not built yet.
+- Every 20 seconds a new row of bubbles appears at the top and pushes the
+  field down; the "Next row" bar counts down to it. The interval shrinks by
+  half a second with every row, down to 8 seconds.
+- The round is over when a bubble reaches the loss line above the cannon.
+  The game-over screen shows your score and the high score, which the browser
+  keeps between visits (or for the current page only if storage is blocked).
+  "Play again" starts a new round.
+- Clearing the whole field adds four fresh rows at once.
+- The Pause button or the keys P and Escape pause the round; the timer stops
+  until you resume.
 
-| Control        | Action         |
-| -------------- | -------------- |
-| Move the mouse | Aim the cannon |
-| Click          | Fire           |
+| Control        | Action            |
+| -------------- | ----------------- |
+| Move the mouse | Aim the cannon    |
+| Click          | Fire              |
+| P or Escape    | Pause and resume  |
 
 ## Prerequisites and setup
 
@@ -54,14 +63,14 @@ npx playwright install
 
 ## Structure
 
-- `src/core/` the game rules (grid, shot flight, landing, popping and falling in `rules.ts`) without any browser code
-- `src/input/` mouse input and the list of controls (`controls.ts`)
+- `src/core/` the game rules (grid, shot flight, landing, popping and falling in `rules.ts`, the row timer and loss in `round.ts`) without any browser code
+- `src/input/` mouse and keyboard input and the list of controls (`controls.ts`)
 - `src/render/` canvas drawing and the colour palette
-- `src/screens/` the score display
+- `src/screens/` the HUD (score, next-row timer, pause button) and the start, pause and game-over screens
+- `src/storage.ts` the high score in `localStorage`
 - `src/config.ts` the tunable game settings
 - `src/main.ts` wires the parts and runs the frame loop; `src/style.css` the page layout
 - `e2e/` the browser tests; unit tests sit next to the code (`*.test.ts`)
-- `.project/` the planning documents
 
 ## Licence
 
