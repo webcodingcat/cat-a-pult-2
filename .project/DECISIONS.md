@@ -31,6 +31,22 @@ in ARCHITECTURE.md or the plan.
 
 <!-- Entries follow below this line, newest first. -->
 
+## 2026-12-10 Bounce test allows several wall hits
+
+- Type: decision
+- Phase: phase 01
+- What: The SHOT-02 bounce test skips every step that touches a wall and checks that each straight part mirrors the one before, instead of allowing only one reflection.
+- Why: A correct shot at the tested angle hits a wall twice, so the old test contradicted SHOT-02.
+- Cost of change: low
+
+## 2026-12-10 Landing cell searched next to the hit bubble first
+
+- Type: decision
+- Phase: phase 01
+- What: A landing bubble takes the nearest free cell touching the bubble it hit, and any nearest free cell only when none touches.
+- Why: Keeps landed bubbles attached to what they hit.
+- Cost of change: low
+
 ## 2026-12-10 Small interface additions in phase 01
 
 - Type: decision
