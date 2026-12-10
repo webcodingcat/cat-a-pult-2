@@ -1,4 +1,4 @@
-STATUS: DONE
+STATUS: READY
 
 <!-- Allowed values: IDEA, IDEA_DONE, SPEC_REVIEW, READY, IN_PROGRESS, MANUAL_CHECK, BLOCKED, DONE -->
 
@@ -10,7 +10,7 @@ STATUS: DONE
 - Phase: -
 - Base branch: wcc/milestone-1
 - Last done: 07 Player README and developer documentation: README.md speaks to players with a screenshot (`npm run screenshot` renews it), `docs/DEVELOPMENT.md` holds setup, scripts, tests, test mode, phone preview, releases and structure.
-- Next: milestone 1 is complete; the release with the first tag v1.0.0.
+- Next: F1 Feedback fixes: the HUD covers the top rows of bubbles, found by the user before the release; then the release with the first tag v1.0.0.
 
 ## Open manual checks
 

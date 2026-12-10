@@ -54,8 +54,9 @@ it is built.
 - Start: overlay with the title "Cat-a-pult 2" and a cat motif (ears on the
   title), the controls of the device in use (mouse and keys on a desktop,
   finger on a touch device), the high score, and the button "Play"
-- Round: HUD bar at the top of the game area with score (left), timer as a
-  shrinking bar with seconds (centre), pause button (right); the next
+- Round: HUD bar in a strip of its own at the top of the game area, above
+  the bubbles (no bubble is ever drawn under it), with score (left), timer
+  as a shrinking bar with seconds (centre), pause button (right); the next
   bubble is shown beside the cannon; the loss line is a thin dashed line
 - Pause: overlay "Paused" with the button "Resume"
 - Game over: overlay with "Game over", score, high score ("New high score!"
